@@ -27,7 +27,7 @@ command and require fresh reverse engineering. Do not assume forward compatibili
 ### USB / dongle wire format
 
 - 36-byte frames: `AE AE <32-byte body> FA FA` (dongle → host), `EA EA <32-byte body> AF AF` (host → dongle).
-- `body[0]` = type; `body[2]` = node 0..14 (live IMU `0x18`, status/chip-id `0x09`/`0x19`, status `0xE9`/`0xF9`, calibration/control `0x0A`/`0x1A`/`0x2A`/`0x3A`, filler `0x0D`/`0x1D`/`0x2D`/`0x3D`).
+- `body[0]` = type; `body[2]` = node 0..14 for tracker frames (live IMU `0x18`/`0x08`/`0x98`, status/chip-id `0x09`/`0x19`, status `0xE9`/`0xF9`, calibration/control `0x0A`/`0x1A`/`0x2A`/`0x3A`, alternate offsets `0x4A`). `body[0]` low nibble `D` (`0x0D`/`0x1D`/`0x2D`/`0x3D`/`0xED`/`0xFD`) is **dongle receiver hardware/statistics** (`body[2]` = host cfg, not a node; firmware, RF vector, three banks of per-slot data). Low nibble `F` is a dongle-local USB reply/ACK path; `0x0E` is a conditional tracker IMU branch seen in firmware but not in captures. See [`docs/decomp_command_audit.md`](docs/decomp_command_audit.md).
 
 ### The `0x18` payload is XOR-whitened (why raw decoding looked "glitchy")
 
@@ -45,8 +45,8 @@ Without this step, quaternion components appear to randomly flip sign during mot
 - `body[6..13]` = quaternion W, X, Y, Z as four int16 LE / 30000.
 - `body[14..19]` = accelerometer X, Y, Z (int16 LE, ~4096 LSB/g, ±8 g).
 - `body[20..25]` = magnetometer X, Y, Z (int16 LE, native scale ×0.0015 G per LSB).
-- `body[3]` = link/RSSI metric on `0x09/0x19` (`signed int8 - 110` dBm); `body[4..6]` = raw gyro int8.
-- `0xE9/0xF9` status: `body[0x15..0x16]` = signed 13-bit battery value ×0.05 = percent; `body[0x17..0x18]` = tracker firmware version; `body[0x08]` = RSSI.
+- `0x09/0x19` status: `body[4..6]` = raw gyro int8; `body[7]` = flags (bit0, merge-mode bits1..3, bit4 battery-voltage normalise, ...); `body[8]` = RSSI (`signed int8 - 110` dBm); `body[9..10]` = battery voltage sample (u16 LE, mV; native applies a 101-entry lookup when flag bit4 is set); `body[11..26]` = 16-byte chip ID; `body[27..29]` = reported RGB.
+- `0xE9/0xF9` status: `body[11..16]` = i16 gyro triplet; `body[17..20]` = u32 counter; `body[21..22]` = signed frequency-offset sample (NOT battery percent; native smooths 0.95/0.05); `body[23..24]` = tracker firmware version; `body[25..26]` = battery voltage sample? see audit table for exact tail bytes. Battery percentage is derived from the voltage sample in `0x09/0x19`, not from the signed sample.
 
 ### Coordinate frames
 
@@ -73,8 +73,8 @@ All commands use the same 36-byte envelope; `body[0] = pkg_type | (cmd << 4)` (p
 | 10 | `AHRS_MODE` | body[0]=0xA1, body[22]=0 or 10 (`use_legacy_ahrs`) |
 | 0x07 (pkg 7) | `SYNC_ORIENTATION` | body[11]=0x24, acc_norm float at body[24..27], mag_norm float at body[28..31] |
 | 0x41 | RGB (same as cmd 4) | confirmed working |
-| 0x27 | wake_up | payload `00 00 b4 00`; sent periodically to keep trackers awake |
-| 0x20 | activate_node | (no payload / app sends per-node RF config) |
+| 0x27 | host presence | dongle-local only: target `0xC8`, `body[12..15]` = u32 LE seconds (180); never send to a tracker |
+| 0x20 | activate_node | unicast tracker handshake, 22-byte device-bound credential at `body[10..31]`; zero payload does not authenticate; cannot revive a halted tracker |
 | 0x23 | node ID change | normal variant + CRC-16 (unauthenticated, verified live); see below |
 
 - **CRC16** (merge-mode cmd 5 only): CRC-16/CCITT-FALSE (poly 0x1021, init 0xFFFF) over body bytes `[0, 2, 3, 4, 5, 10..29]`, stored LE at body[30..31].
@@ -111,7 +111,7 @@ Working frame (32-byte body, sent as `EA EA | body | AF AF`):
 | 16..29 | 0 |
 | 30..31 | CRC-16/CCITT-FALSE (poly 0x1021, init 0xFFFF) over bytes `[0, 2, 3, 4, 5, 10..29]`, little-endian |
 
-Tracker-side behaviour (fw v19): runtime config at `0x80640`, runtime ID at `0x80648`, persistent record at flash `0x8F000`, persistent ID at `0x8F008` (16-byte record, magic `0xEA3B80AC`). New ID is clamped to ≤14, the 15-slot TDMA scheduling parameter is recalculated as `(newId + 1) % 15`, config dirty flag set and saved to flash (survives power cycling). Default/fallback ID sources: `0x8617C` and fallback 14. Dongle forwards tracker-targeted frames (`body[3] < 0xC8`) via its generic path; its own `0x23` handler is a local-only host-node command for `body[3]` in `0xC8..0xFE` that must not be used with `body[3]=0xC8` for remapping.
+Tracker-side behaviour (fw v19): runtime config at `0x80640`, runtime ID at `0x80648`, persistent record at flash `0x8F000`, persistent ID at `0x8F008` (16-byte record, magic **`0x0EA3B8AC`**). New ID is clamped to ≤14, the 15-slot TDMA scheduling parameter is recalculated as `(newId + 1) % 15`, config dirty flag set and saved to flash (survives power cycling). Default/fallback ID sources: `0x8617C` and fallback 14. Dongle forwards tracker-targeted frames (`body[3] < 0xC8`) via its generic path; its own `0x23` handler is a local-only host-node command for `body[3]` in `0xC8..0xFE` that must not be used with `body[3]=0xC8` for remapping.
 
 Live verification (2026-12-25): node 7 → 8 and back 8 → 7 via the SlimeVR API and via `tools/nodeid_sweep_test.py --mode normal`; tracker appeared under the new ID immediately and kept it. Avoid assigning duplicate IDs (they share a TDMA slot).
 
@@ -121,9 +121,9 @@ Earlier investigations of the `0xAE` authenticated variant are kept for referenc
 
 - **Shutdown**: `MsgSyncShutDown` pkg7 cmd0 (`body[0]=0x07`, target node, `body[11]=0x00`). Tracker halts (no RF handler runs) → needs a physical power cycle. Live test on node 3 confirmed immediate stop; wake/restart/zero-payload activate did not revive it.
 - **Restart**: same frame with `body[11]=0x23` (app's `send_restart`); **orientation reset**: `body[11]=0x24/0x25` with acc_norm at `body[24..27]` and mag_norm at `body[28..31]`. `body[12]` is not read by the tracker.
-- **Heartbeat**: pkg7 cmd2 (`body[0]=0x27`, target `0xC8`) host-alive timeout (180 s in app).
-- **Activate**: `0x20` with a 20-byte payload — the tracker runs a handshake state machine using the 16-byte key buffer, so zero payload is not a valid activation token.
-- **RF power**: `0x91` with `body[23]=wire` stored unvalidated in RAM; app UI `level = 28 − wire` (default wire 18 ↔ level 10).
+- **Heartbeat**: `0x27` to the dongle itself (`body[0]=0x27`, target `0xC8`, u32 LE seconds `body[12..15]=180`); dongle-local host-presence lease, never transmitted to trackers.
+- **Activate**: `0x20` unicast tracker handshake with a **22-byte** payload at `body[10..31]` (device-bound credential; zero payload does not authenticate). Neither `0x20` nor `0x27` can revive a tracker halted by `0x07` shutdown/restart - physical power-on is required. See [`docs/decomp_activate_token.md`](docs/decomp_activate_token.md).
+- **RF power**: `0x91` with `body[23]=wire` stored unvalidated in RAM; app UI `level = 28 - wire` (tested levels 0..18; encoder rejects 19+; default wire 18 -> level 10).
 - **RGB echo**: `0x41` RGB is stored and reported back in `0x09/0x19` `body[0x1b..0x1d]` — useful as a per-node delivery probe.
 
 ## Repository layout
@@ -148,6 +148,7 @@ decomp_calib_frames.md      tracker 0x0a/0x1a/0x2a/0x3a/0x4a calibration frames 
 decomp_orientation_reset.md 0x07/body[11]=0x24/0x25 orientation reset: firmware, app caller, live behaviour, recommended values
 decomp_activate_token.md     0x20 activate (22-byte credential handshake, cannot revive halted tracker) vs 0x27 dongle host-presence heartbeat
 decomp_gyro_calib_algo.md    app calibrate_gyro_async math: gyro_offset = swap_axis(p20-80 norm-trimmed mean), host acc scale; mag ellipsoid notes
+decomp_command_audit.md      full command/returned-data coverage audit + corrections/errata (battery/RSSI, ?D receiver info, types, docs)
   hashes.txt                  firmware and image hashes
   HARDWARE_AND_FIRMWARE.md    MCU/IMU/magnetometer/radio hardware notes, FCC links, offsets and open hardware checklist
 firmware/
