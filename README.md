@@ -155,6 +155,8 @@ firmware/
   decrypted/                  decrypted tracker firmware (firm_7..firm_19) and dongle firmware (host_firm_7..10)
   original/                   original (encrypted) firmware images
 tools/                        USB capture, Frida hooks/py-injection, firmware decrypt, Python bridge/remap tools
+  rebocap_id_manager.py       standalone tracker viewer/node-ID remapper GUI source
+  RebocapIDManager.exe        standalone Windows x64 build (view trackers, remap IDs, restore remembered default IDs)
 analysis/
   *.py                        helper scripts (capstone/PE/RE analyses, whitening verifier, stats)
   payloads/                   Frida payloads run inside the Rebocap app for offline encoding/introspection
@@ -167,6 +169,27 @@ analysis/
 ## Using the tools
 
 Requirements: Python 3.10+ (capture/bridge tools), `capstone`, `frida`, `numpy` (for payloads/analysis). Firmware analysis targets Telink TLSR9 RISC-V; native core is x86-64 Windows PE.
+
+### Rebocap Tracker ID Manager (standalone exe)
+
+`tools/RebocapIDManager.exe` is a small Windows x64 GUI (no Python/Java required) for
+viewing connected trackers and remapping node IDs without SlimeVR or the Rebocap app.
+Close SlimeVR and the Rebocap app first (only one program can own the dongle).
+
+- Shows each tracker's **node ID, 16-byte chip ID, firmware, RSSI and online state**
+  (trackers are recognised by chip ID, even if their node ID changed).
+- **Remembers chip IDs automatically**: the first node ID at which a chip is seen is
+  stored as its **default ID** in `%APPDATA%\RebocapIDManager\state.json`.
+- **Change node ID**: select a tracker, choose 0-14 and apply (non-blocking inline
+  confirmation, collision check against remembered trackers). Uses the normal `0x23`
+  frame with CRC-16.
+- **Restore default IDs**: moves every online remembered tracker back to its stored
+  default ID, using a free temporary ID to resolve swaps/cycles safely; offline
+  blockers are reported instead of risking a collision.
+- **Set default to node** / **Set default = current** lets you correct the remembered
+  default for a chip (e.g. if the first run happened after an ID was already changed).
+- Source: `tools/rebocap_id_manager.py`; headless diagnostic:
+  `python tools/rebocap_id_manager.py --probe 5`.
 
 - `tools/rb_hook_usb.py` — Frida hook of `WinUsb_WritePipe`/`ReadPipe` to log host ↔ dongle frames.
 - `tools/rb_pyinject.py payload.py` — run Python payloads inside the Rebocap app (requires the app running, CPython 3.8 embedded).
