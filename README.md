@@ -144,6 +144,7 @@ docs/                         reverse-engineering reports and protocol notes
   decomp_power_controls.md    0x07/0x27 (shutdown/restart/orientation), 0x20 activate, 0x91 RF power, RGB echo
   decomp_flash_access.md      OTA/flash handlers: no flash readout; OTA writer only app slots; no route to 0x8F000
   calibration_protocol.md     captured calibration/AHRS/anti-mag/RGB/orientation frames
+decomp_calib_frames.md      tracker 0x0a/0x1a/0x2a/0x3a/0x4a calibration frames decoded (offsets, 3x3 matrices, mag_scale)
   hashes.txt                  firmware and image hashes
   HARDWARE_AND_FIRMWARE.md    MCU/IMU/magnetometer/radio hardware notes, FCC links, offsets and open hardware checklist
 firmware/
