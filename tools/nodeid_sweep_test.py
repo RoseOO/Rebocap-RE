@@ -120,7 +120,8 @@ def extract_frames(stream: bytearray) -> list[bytes]:
     return out
 
 
-def poll(d: RebocapDongle, stream: bytearray, chip_by_node: dict[int, bytes], limit: float = 0.05) -> list[bytes]:
+def poll(d: RebocapDongle, stream: bytearray, chip_by_node: dict[int, bytes], limit: float = 0.05,
+         last_seen: dict[int, float] | None = None) -> list[bytes]:
     frames = []
     end = time.time() + limit
     while time.time() < end:
@@ -132,6 +133,8 @@ def poll(d: RebocapDongle, stream: bytearray, chip_by_node: dict[int, bytes], li
             frames.append(f)
             t = f[2]
             node = f[4]
+            if last_seen is not None and node < 15 and ((t & 0x0F) == 8 or (t & 0x0F) == 9):
+                last_seen[node] = time.time()
             if (t & 0x0F) == 9 and (t & 0xE0) != 0xE0 and node < 15:
                 chip_by_node[node] = bytes(f[13:29])
     return frames
@@ -141,20 +144,31 @@ def sweep(d: RebocapDongle, stream: bytearray, chip_by_node: dict[int, bytes], o
           chip: bytes, variant: str, spacing: float, msg_start: int, max_x: int = 256,
           mode: str = "ef", body2: int = 0xC8, msg_highbit: bool = True, verbose: bool = True) -> tuple[bool, int]:
     msg = msg_start
+    last_seen: dict[int, float] = {}
+    poll(d, stream, chip_by_node, 0.05, last_seen)
+    gaps: list[tuple[int, float]] = []
     for x in range(max_x):
         body = nodeid_body(old, new, chip, x, msg, variant, mode, body2, msg_highbit)
         msg = (msg + 1) & 0x7FFF or 1
         if d.write(wrap(body)) is None:
             print(f"  write failed at x={x}")
             break
-        poll(d, stream, chip_by_node, spacing)
+        poll(d, stream, chip_by_node, spacing, last_seen)
         # success detection: the chip id now shows up as node `new`
         if chip_by_node.get(new) == bytes(chip):
             if verbose:
                 print(f"  SUCCESS: node {old} -> {new} confirmed (CHECK-2 byte x={x})")
             return True, x
+        now = time.time()
+        gap = now - last_seen.get(old, now)
+        if gap > 0.20:
+            gaps.append((x, gap))
+            if verbose:
+                print(f"  NOTE: node {old} silent for {gap*1000:.0f} ms after x={x}")
         if verbose and x % 32 == 31:
             print(f"  sent x={x} ({new} present: {new in chip_by_node})")
+    if verbose and gaps:
+        print(f"  old node dropouts during sweep: {gaps[:12]} (total {len(gaps)})")
     return False, -1
 
 
