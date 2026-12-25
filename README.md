@@ -109,6 +109,7 @@ docs/                         reverse-engineering reports and protocol notes
   decomp_power_controls.md    0x07/0x27 (shutdown/restart/orientation), 0x20 activate, 0x91 RF power, RGB echo
   calibration_protocol.md     captured calibration/AHRS/anti-mag/RGB/orientation frames
   hashes.txt                  firmware and image hashes
+  HARDWARE_AND_FIRMWARE.md    MCU/IMU/magnetometer/radio hardware notes, FCC links, offsets and open hardware checklist
 firmware/
   decrypted/                  decrypted tracker firmware (firm_7..firm_19) and dongle firmware (host_firm_7..10)
   original/                   original (encrypted) firmware images
@@ -134,6 +135,13 @@ Requirements: Python 3.10+ (capture/bridge tools), `capstone`, `frida`, `numpy` 
 - `tools/rebocap_slimevr_bridge.py` — early standalone UDP bridge (historical reference; the native SlimeVR fork supersedes it).
 - `tools/nodeid_sweep_test.py` — standalone `0x23` node-ID CHECK-2 sweep experiment (opens the dongle directly; variants `chip`/`rev`/`zeros`; auto-reverts on success).
 - `analysis/native_re.py`, `analysis/q.py`, `analysis/rv_xref.py` — PE / RISC-V xref and disassembly helpers.
+
+## Hardware and firmware
+
+See [`docs/HARDWARE_AND_FIRMWARE.md`](docs/HARDWARE_AND_FIRMWARE.md) for the hardware/firmware
+investigation notes: Telink TLSR9218 (B91) MCU evidence, ST LSM6DSR-family IMU, LIS2MDL /
+MMC3680KJ magnetometer variants, I²C/SPI register details, FCC radio data and the open
+hardware RE checklist (offsets are raw firmware file offsets).
 
 ## Related project
 
