@@ -186,6 +186,57 @@ Captured from `ReadUtil.send_update_mag_reject(value, target_nodes)` (value must
   (0→28, 1→27, 10→18, 18→10; assertions for ≥19). App config stores
   `rf_power_level` = wire value, default 18 (= show 10).
 
+## Node-ID change — working protocol (verified live 2026-12-25)
+
+The earlier `body[10]=0xAE` "signed" variant is a separate authenticated path and is
+NOT the normal ID-change command. The **normal variant** uses a CRC-16 at
+`body[30..31]` and is unauthenticated; live tests changed node 7 → 8 and then back
+8 → 7 (tracker immediately appeared under the new ID and persisted it).
+
+32-byte body (send as `EA EA | body | AF AF` to dongle EP 0x05):
+
+| offset | value |
+|---|---|
+| 0 | `0x23` |
+| 1 | `0x00` |
+| 2 | `0x00` (free) |
+| 3 | current/old tracker ID 0..14 |
+| 4..9 | 0 |
+| 10 | `0x00` (normal variant; `0xAE` selects the other authenticated path) |
+| 11..13 | 0 |
+| 14 | new tracker ID 0..14 (must not collide) |
+| 15 | `(0x23 + sum(body[2..14])) & 0xFF` (additive checksum) |
+| 16..29 | 0 |
+| 30..31 | CRC-16/CCITT-FALSE (poly 0x1021, init 0xFFFF, non-reflected, xorout 0) over `body[0], body[2..5], body[10..29]` (i.e. all offsets 0..29 except 1 and 6..9), little-endian |
+
+Tracker side (firmware v19): runtime config record at `0x80640`, runtime ID at
+`0x80648`, persistent record at flash `0x8F000`, ID at `0x8F008` (record size 16,
+magic `0xEA3B80AC`); new ID clamped to ≤14, TDMA slot parameter recalculated as
+`(newId + 1) % 15`, configuration dirty flag set and saved to flash. Survives power
+cycling. Default/fallback ID sources: `0x8617C` and default 14 if records invalid.
+The dongle forwards tracker-targeted frames (`body[3] < 0xC8`) via its generic path.
+
+Python generator:
+
+```python
+from binascii import crc_hqx
+
+def change_tracker_id(old_id, new_id):
+    b = bytearray(32)
+    b[0] = 0x23; b[3] = old_id; b[14] = new_id
+    b[15] = (b[0] + sum(b[2:15])) & 0xFF
+    data = bytes(b[i] for i in range(30) if i != 1 and not 6 <= i <= 9)
+    b[30:32] = crc_hqx(data, 0xFFFF).to_bytes(2, "little")
+    return b"\xea\xea" + bytes(b) + b"\xaf\xaf"
+```
+
+SlimeVR implementation: `RebocapMessages.nodeIdChange(old, new)` sends this frame
+three times ~70 ms apart; `RebocapTrackerManager` detects the node's `0x09/0x19`
+chip-id frames under the new ID, migrates NodeState/tracker/device ID/LED config,
+and reports the result via `GET/POST /rebocap/nodeid`. Verified via the API:
+`POST /rebocap/nodeid?node=7&new=8` → result ok, nodes `0,1,2,3,4,8`; then
+`POST ...?node=8&new=7` → restored `0,1,2,3,4,7`.
+
 ## Remaining parity gaps
 
 - Accel/gyro **transformation-matrix** calibration (`UiManager.calibrate_gyro_async`):

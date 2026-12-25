@@ -75,12 +75,31 @@ The Rebocap app computes calibration host-side and writes it to the tracker:
 
 See [`docs/calibration_protocol.md`](docs/calibration_protocol.md) for every captured frame and the SlimeVR-side implementation notes.
 
-### Node-ID change (authenticated)
+### Node-ID change (working, verified live)
 
-- Real RF node ID is byte `+8` of a 16-byte persistent record (magic `0x0EA3B8AC`) in tracker flash; the dongle mirrors its own host-node id.
-- Command `0x23` (`RX_SYNC_CHANGE_FREQ_ADDR_NODE_ID`) requires target == current ID, `body[10]=0xAE`, `body[11]=0xEF` (or 0xED with CRC16), `body[15]=(0x23+sum(body[2..14]))&0xFF`, a CHECK-2 table sum (satisfiable by sweeping free byte `body[9]`), and `body[16..31]` matching the node's 16-byte **chip ID** (the same value broadcast in `0x09/0x19` frames).
-- Tracker-addressed host frames (`body[3] < 0xC8`) are forwarded verbatim to RF by the dongle's generic path. The dongle's `0x23` handler is a **local-only one-shot host-node config command** for `body[3]` in `0xC8..0xFE` (sets the dongle's own record+8 and does not forward).
-- See [`docs/decomp_nodeid_report.md`](docs/decomp_nodeid_report.md), [`docs/decomp_nodeid_auth_report.md`](docs/decomp_nodeid_auth_report.md) and [`docs/decomp_nodeid_auth_debug.md`](docs/decomp_nodeid_auth_debug.md). A live CHECK-2 sweep on fw v19 (signed `0x23` frames with `body[3]=old_id`, `body[16..31]=chip_id`, sweeping `body[9]` 0..255) did **not** change the tracker in testing, both with an earlier host-node prep sequence and with direct signed frames only (node 7 stayed node 7). The `0xED` CRC16 variant, reversed/word-swapped/add-const tails, zero/ones tails, and slower spacing also failed. The verify callee at `0x20005960` is outside the decrypted image (it belongs to a separate low-flash library mapped at `0x20000000`), so plain chip-ID equality vs a keyed transform (or another required tail value) is still unproven. OTA/flash handlers expose no flash readback and the OTA writer only reaches app-slot blocks, not the config record at `0x8F000` — see [`docs/decomp_flash_access.md`](docs/decomp_flash_access.md). Changing node ID on fw v19 therefore requires either a device dump of the low-flash library or a modified/older firmware flashed via OTA; older firmware (`firm_16`) has an unauthenticated node-ID path.
+The normal `0x23` command is **unauthenticated** and works on firmware v19. The `body[10]=0xAE` form is a *different*, authenticated variant that we initially (mistakenly) targeted; its verify routine lives in the unreadable low-flash library (`0x20005960`).
+
+Working frame (32-byte body, sent as `EA EA | body | AF AF`):
+
+| offset | value |
+|---|---|
+| 0 | `0x23` |
+| 1 | `0x00` |
+| 2 | `0x00` |
+| 3 | current tracker ID 0..14 |
+| 4..9 | 0 |
+| 10 | `0x00` (normal variant) |
+| 11..13 | 0 |
+| 14 | new tracker ID 0..14 |
+| 15 | `(0x23 + sum(body[2..14])) & 0xFF` |
+| 16..29 | 0 |
+| 30..31 | CRC-16/CCITT-FALSE (poly 0x1021, init 0xFFFF) over bytes `[0, 2, 3, 4, 5, 10..29]`, little-endian |
+
+Tracker-side behaviour (fw v19): runtime config at `0x80640`, runtime ID at `0x80648`, persistent record at flash `0x8F000`, persistent ID at `0x8F008` (16-byte record, magic `0xEA3B80AC`). New ID is clamped to ≤14, the 15-slot TDMA scheduling parameter is recalculated as `(newId + 1) % 15`, config dirty flag set and saved to flash (survives power cycling). Default/fallback ID sources: `0x8617C` and fallback 14. Dongle forwards tracker-targeted frames (`body[3] < 0xC8`) via its generic path; its own `0x23` handler is a local-only host-node command for `body[3]` in `0xC8..0xFE` that must not be used with `body[3]=0xC8` for remapping.
+
+Live verification (2026-12-25): node 7 → 8 and back 8 → 7 via the SlimeVR API and via `tools/nodeid_sweep_test.py --mode normal`; tracker appeared under the new ID immediately and kept it. Avoid assigning duplicate IDs (they share a TDMA slot).
+
+Earlier investigations of the `0xAE` authenticated variant are kept for reference in [`docs/decomp_nodeid_report.md`](docs/decomp_nodeid_report.md), [`docs/decomp_nodeid_auth_report.md`](docs/decomp_nodeid_auth_report.md), [`docs/decomp_nodeid_auth_debug.md`](docs/decomp_nodeid_auth_debug.md), [`docs/decomp_nodeid_next.md`](docs/decomp_nodeid_next.md), [`docs/decomp_nodeid_hostnode.md`](docs/decomp_nodeid_hostnode.md) and [`docs/decomp_flash_access.md`](docs/decomp_flash_access.md).
 
 ### Power / sleep / RF power
 

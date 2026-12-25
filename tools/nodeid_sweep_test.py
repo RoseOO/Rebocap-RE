@@ -36,6 +36,18 @@ def wrap(body: bytes) -> bytes:
     return b"\xea\xea" + body + b"\xaf\xaf"
 
 
+def normal_frame(old: int, new: int) -> bytes:
+    """Working uncrypted 0x23 normal-variant frame (verified live on fw v19)."""
+    b = bytearray(32)
+    b[0] = 0x23
+    b[3] = old & 0xFF
+    b[14] = new & 0xFF
+    b[15] = (0x23 + sum(b[2:15])) & 0xFF
+    data = bytes(b[i] for i in range(30) if i != 1 and not 6 <= i <= 9)
+    b[30:32] = crc16_ccitt_false(data).to_bytes(2, "little")
+    return wrap(bytes(b))
+
+
 def crc16_ccitt_false(data: bytes) -> int:
     crc = 0xFFFF
     for byte in data:
@@ -177,7 +189,7 @@ def main() -> int:
     ap.add_argument("--old", type=int, required=True)
     ap.add_argument("--new", type=int, required=True)
     ap.add_argument("--variant", choices=["chip", "rev", "wordswap", "wordrev", "addconst", "halfswap", "halfrev", "not", "zeros", "ones"], default="chip")
-    ap.add_argument("--mode", choices=["ef", "ed"], default="ef")
+    ap.add_argument("--mode", choices=["ef", "ed", "normal"], default="normal")
     ap.add_argument("--body2", type=lambda s: int(s, 0), default=0xC8)
     ap.add_argument("--no-msg-highbit", action="store_true")
     ap.add_argument("--spacing", type=float, default=0.03)
@@ -202,6 +214,28 @@ def main() -> int:
             return 1
         chip = chip_by_node[args.old]
         print(f"node {args.old} chip id: {chip.hex()}  (nodes seen: {sorted(chip_by_node)})")
+        if args.mode == "normal":
+            frame = normal_frame(args.old, args.new)
+            print("normal frame:", frame.hex())
+            for _ in range(3):
+                d.write(frame)
+                poll(d, stream, chip_by_node, 0.07)
+            poll(d, stream, chip_by_node, 0.7)
+            if chip_by_node.get(args.new) != bytes(chip):
+                print("normal mode: no confirmation; nodes now:", sorted(chip_by_node))
+                return 2
+            print(f"SUCCESS: node {args.old} -> {args.new} (normal 0x23 frame)")
+            if not args.no_revert:
+                rframe = normal_frame(args.new, args.old)
+                for _ in range(3):
+                    d.write(rframe)
+                    poll(d, stream, chip_by_node, 0.07)
+                poll(d, stream, chip_by_node, 0.7)
+                if chip_by_node.get(args.old) != bytes(chip):
+                    print("REVERT FAILED; nodes now:", sorted(chip_by_node))
+                    return 3
+                print(f"reverted to node {args.old}")
+            return 0
         ok, x = sweep(d, stream, chip_by_node, args.old, args.new, chip, args.variant, args.spacing,
                       msg_start=0x100, max_x=256, mode=args.mode, body2=args.body2, msg_highbit=msg_highbit)
         if not ok:
