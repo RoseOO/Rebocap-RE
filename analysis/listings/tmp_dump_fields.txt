@@ -1,0 +1,151 @@
+==== around 0x1f3bf3
+001f3bcb  02488b                   add      cl, byte ptr [rax - 0x75]
+001f3bce  c8488d15                 enter    -0x72b8, 0x15
+001f3bd2  8d16                     lea      edx, [rsi]
+001f3bd4  e1ff                     loope    0x1f3bd5
+001f3bd6  ff15b4de6d02             call     qword ptr [rip + 0x26ddeb4]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@P6AAEAV01@AEAV01@@Z@Z
+001f3bdc  488b8b80010000           mov      rcx, qword ptr [rbx + 0x180]
+001f3be3  4885c9                   test     rcx, rcx
+001f3be6  0f84a4030000             je       0x1f3f90
+001f3bec  488b8378010000           mov      rax, qword ptr [rbx + 0x178]
+001f3bf3  488d152eebdb01           lea      rdx, [rip + 0x1dbeb2e]    ; str@1fb2728 'frame_data.error_frame='
+001f3bfa  48ffc8                   dec      rax
+001f3bfd  4803c8                   add      rcx, rax
+001f3c00  488b8370010000           mov      rax, qword ptr [rbx + 0x170]
+001f3c07  48ffc8                   dec      rax
+==== around 0x1f3c4d
+001f3c25  3b00                     cmp      eax, dword ptr [rax]
+001f3c27  488bc8                   mov      rcx, rax
+001f3c2a  480f45fe                 cmovne   rdi, rsi
+001f3c2e  488bd7                   mov      rdx, rdi
+001f3c31  e8a57fe1ff               call     0xbbdb
+001f3c36  488d152616e1ff           lea      rdx, [rip - 0x1ee9da]    ; data@5263(..text)
+001f3c3d  488bc8                   mov      rcx, rax
+001f3c40  ff154ade6d02             call     qword ptr [rip + 0x26dde4a]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@P6AAEAV01@AEAV01@@Z@Z
+001f3c46  488b0da3de6d02           mov      rcx, qword ptr [rip + 0x26ddea3]    ; IAT MSVCP140.dll!?cerr@std@@3V?$basic_ostream@DU?$char_traits@D@std@@@1@A
+001f3c4d  488d15f4eadb01           lea      rdx, [rip + 0x1dbeaf4]    ; str@1fb2748 'frame_data.acc='
+001f3c54  e8827fe1ff               call     0xbbdb
+001f3c59  f30f104b3c               movss    xmm1, dword ptr [rbx + 0x3c]
+001f3c5e  488bc8                   mov      rcx, rax
+==== around 0x1f3cb8
+001f3c90  7fe1                     jg       0x1f3c73
+001f3c92  fff3                     push     rbx
+001f3c94  0f104b44                 movups   xmm1, xmmword ptr [rbx + 0x44]
+001f3c98  488bc8                   mov      rcx, rax
+001f3c9b  ff151fe16d02             call     qword ptr [rip + 0x26de11f]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@M@Z
+001f3ca1  488bc8                   mov      rcx, rax
+001f3ca4  488d15b815e1ff           lea      rdx, [rip - 0x1eea48]    ; data@5263(..text)
+001f3cab  ff15dfdd6d02             call     qword ptr [rip + 0x26ddddf]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@P6AAEAV01@AEAV01@@Z@Z
+001f3cb1  488b0d38de6d02           mov      rcx, qword ptr [rip + 0x26dde38]    ; IAT MSVCP140.dll!?cerr@std@@3V?$basic_ostream@DU?$char_traits@D@std@@@1@A
+001f3cb8  488d15a1eadb01           lea      rdx, [rip + 0x1dbeaa1]    ; str@1fb2760 'frame_data.mag='
+001f3cbf  e8177fe1ff               call     0xbbdb
+001f3cc4  f30f104b48               movss    xmm1, dword ptr [rbx + 0x48]
+001f3cc9  488bc8                   mov      rcx, rax
+==== around 0x1f3d23
+001f3cfb  7ee1                     jle      0x1f3cde
+001f3cfd  fff3                     push     rbx
+001f3cff  0f104b50                 movups   xmm1, xmmword ptr [rbx + 0x50]
+001f3d03  488bc8                   mov      rcx, rax
+001f3d06  ff15b4e06d02             call     qword ptr [rip + 0x26de0b4]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@M@Z
+001f3d0c  488bc8                   mov      rcx, rax
+001f3d0f  488d154d15e1ff           lea      rdx, [rip - 0x1eeab3]    ; data@5263(..text)
+001f3d16  ff1574dd6d02             call     qword ptr [rip + 0x26ddd74]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@P6AAEAV01@AEAV01@@Z@Z
+001f3d1c  488b0dcddd6d02           mov      rcx, qword ptr [rip + 0x26dddcd]    ; IAT MSVCP140.dll!?cerr@std@@3V?$basic_ostream@DU?$char_traits@D@std@@@1@A
+001f3d23  488d154eeadb01           lea      rdx, [rip + 0x1dbea4e]    ; str@1fb2778 'frame_data.mag_norm='
+001f3d2a  e8ac7ee1ff               call     0xbbdb
+001f3d2f  f30f104b54               movss    xmm1, dword ptr [rbx + 0x54]
+001f3d34  488bc8                   mov      rcx, rax
+==== around 0x1f3d54
+001f3d2c  7ee1                     jle      0x1f3d0f
+001f3d2e  fff3                     push     rbx
+001f3d30  0f104b54                 movups   xmm1, xmmword ptr [rbx + 0x54]
+001f3d34  488bc8                   mov      rcx, rax
+001f3d37  ff1583e06d02             call     qword ptr [rip + 0x26de083]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@M@Z
+001f3d3d  488bc8                   mov      rcx, rax
+001f3d40  488d151c15e1ff           lea      rdx, [rip - 0x1eeae4]    ; data@5263(..text)
+001f3d47  ff1543dd6d02             call     qword ptr [rip + 0x26ddd43]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@P6AAEAV01@AEAV01@@Z@Z
+001f3d4d  488b0d9cdd6d02           mov      rcx, qword ptr [rip + 0x26ddd9c]    ; IAT MSVCP140.dll!?cerr@std@@3V?$basic_ostream@DU?$char_traits@D@std@@@1@A
+001f3d54  488d153deadb01           lea      rdx, [rip + 0x1dbea3d]    ; str@1fb2798 'frame_data.aligned_q='
+001f3d5b  e87b7ee1ff               call     0xbbdb
+001f3d60  f20f104b58               movsd    xmm1, qword ptr [rbx + 0x58]
+001f3d65  488bc8                   mov      rcx, rax
+==== around 0x1f3ddc
+001f3db4  7ee1                     jle      0x1f3d97
+001f3db6  fff2                     push     rdx
+001f3db8  0f104b70                 movups   xmm1, xmmword ptr [rbx + 0x70]
+001f3dbc  488bc8                   mov      rcx, rax
+001f3dbf  ff1573dd6d02             call     qword ptr [rip + 0x26ddd73]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@N@Z
+001f3dc5  488bc8                   mov      rcx, rax
+001f3dc8  488d159414e1ff           lea      rdx, [rip - 0x1eeb6c]    ; data@5263(..text)
+001f3dcf  ff15bbdc6d02             call     qword ptr [rip + 0x26ddcbb]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@P6AAEAV01@AEAV01@@Z@Z
+001f3dd5  488b0d14dd6d02           mov      rcx, qword ptr [rip + 0x26ddd14]    ; IAT MSVCP140.dll!?cerr@std@@3V?$basic_ostream@DU?$char_traits@D@std@@@1@A
+001f3ddc  488d15d5e9db01           lea      rdx, [rip + 0x1dbe9d5]    ; str@1fb27b8 'frame_data.euler='
+001f3de3  e8f37de1ff               call     0xbbdb
+001f3de8  f30f104b78               movss    xmm1, dword ptr [rbx + 0x78]
+001f3ded  488bc8                   mov      rcx, rax
+==== around 0x1f3e4a
+001f3e22  f30f108b80000000         movss    xmm1, dword ptr [rbx + 0x80]
+001f3e2a  488bc8                   mov      rcx, rax
+001f3e2d  ff158ddf6d02             call     qword ptr [rip + 0x26ddf8d]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@M@Z
+001f3e33  488bc8                   mov      rcx, rax
+001f3e36  488d152614e1ff           lea      rdx, [rip - 0x1eebda]    ; data@5263(..text)
+001f3e3d  ff154ddc6d02             call     qword ptr [rip + 0x26ddc4d]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@P6AAEAV01@AEAV01@@Z@Z
+001f3e43  488b0da6dc6d02           mov      rcx, qword ptr [rip + 0x26ddca6]    ; IAT MSVCP140.dll!?cerr@std@@3V?$basic_ostream@DU?$char_traits@D@std@@@1@A
+001f3e4a  488d157fe9db01           lea      rdx, [rip + 0x1dbe97f]    ; str@1fb27d0 'frame_data.earth_acc='
+001f3e51  e8857de1ff               call     0xbbdb
+001f3e56  f30f108b84000000         movss    xmm1, dword ptr [rbx + 0x84]
+001f3e5e  488bc8                   mov      rcx, rax
+==== around 0x1f3ebe
+001f3e96  f30f108b8c000000         movss    xmm1, dword ptr [rbx + 0x8c]
+001f3e9e  488bc8                   mov      rcx, rax
+001f3ea1  ff1519df6d02             call     qword ptr [rip + 0x26ddf19]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@M@Z
+001f3ea7  488bc8                   mov      rcx, rax
+001f3eaa  488d15b213e1ff           lea      rdx, [rip - 0x1eec4e]    ; data@5263(..text)
+001f3eb1  ff15d9db6d02             call     qword ptr [rip + 0x26ddbd9]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@P6AAEAV01@AEAV01@@Z@Z
+001f3eb7  488b0d32dc6d02           mov      rcx, qword ptr [rip + 0x26ddc32]    ; IAT MSVCP140.dll!?cerr@std@@3V?$basic_ostream@DU?$char_traits@D@std@@@1@A
+001f3ebe  488d152be9db01           lea      rdx, [rip + 0x1dbe92b]    ; str@1fb27f0 'frame_data.gyro='
+001f3ec5  e8117de1ff               call     0xbbdb
+001f3eca  f30f108b90000000         movss    xmm1, dword ptr [rbx + 0x90]
+001f3ed2  488bc8                   mov      rcx, rax
+==== around 0x1f3f32
+001f3f0a  f30f108b98000000         movss    xmm1, dword ptr [rbx + 0x98]
+001f3f12  488bc8                   mov      rcx, rax
+001f3f15  ff15a5de6d02             call     qword ptr [rip + 0x26ddea5]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@M@Z
+001f3f1b  488bc8                   mov      rcx, rax
+001f3f1e  488d153e13e1ff           lea      rdx, [rip - 0x1eecc2]    ; data@5263(..text)
+001f3f25  ff1565db6d02             call     qword ptr [rip + 0x26ddb65]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@P6AAEAV01@AEAV01@@Z@Z
+001f3f2b  488b0dbedb6d02           mov      rcx, qword ptr [rip + 0x26ddbbe]    ; IAT MSVCP140.dll!?cerr@std@@3V?$basic_ostream@DU?$char_traits@D@std@@@1@A
+001f3f32  488d15cfe8db01           lea      rdx, [rip + 0x1dbe8cf]    ; str@1fb2808 'frame_data.counter='
+001f3f39  e89d7ce1ff               call     0xbbdb
+001f3f3e  8b939c000000             mov      edx, dword ptr [rbx + 0x9c]
+001f3f44  488bc8                   mov      rcx, rax
+==== around 0x1f3f64
+001f3f3c  e1ff                     loope    0x1f3f3d
+001f3f3e  8b939c000000             mov      edx, dword ptr [rbx + 0x9c]
+001f3f44  488bc8                   mov      rcx, rax
+001f3f47  ff156bde6d02             call     qword ptr [rip + 0x26dde6b]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@I@Z
+001f3f4d  488bc8                   mov      rcx, rax
+001f3f50  488d150c13e1ff           lea      rdx, [rip - 0x1eecf4]    ; data@5263(..text)
+001f3f57  ff1533db6d02             call     qword ptr [rip + 0x26ddb33]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@P6AAEAV01@AEAV01@@Z@Z
+001f3f5d  488b0d8cdb6d02           mov      rcx, qword ptr [rip + 0x26ddb8c]    ; IAT MSVCP140.dll!?cerr@std@@3V?$basic_ostream@DU?$char_traits@D@std@@@1@A
+001f3f64  488d15b5e8db01           lea      rdx, [rip + 0x1dbe8b5]    ; str@1fb2820 'frame_data.update_ts='
+001f3f6b  e86b7ce1ff               call     0xbbdb
+001f3f70  488b93a0000000           mov      rdx, qword ptr [rbx + 0xa0]
+001f3f77  488bc8                   mov      rcx, rax
+==== around 0x1f31e8
+001f31c0  ff0f                     dec      dword ptr [rdi]
+001f31c2  b693                     mov      dh, 0x93
+001f31c4  94                       xchg     esp, eax
+001f31c5  0100                     add      dword ptr [rax], eax
+001f31c7  00488b                   add      byte ptr [rax - 0x75], cl
+001f31ca  c8ff15c7                 enter    0x15ff, -0x39
+001f31ce  e86d02488b               call     0xffffffff8b673440
+001f31d3  c8488d15                 enter    -0x72b8, 0x15
+001f31d7  8820                     mov      byte ptr [rax], ah
+001f31d9  e1ff                     loope    0x1f31da
+001f31db  ff15afe86d02             call     qword ptr [rip + 0x26de8af]    ; IAT MSVCP140.dll!??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@P6AAEAV01@AEAV01@@Z@Z
+001f31e1  488b0d08e96d02           mov      rcx, qword ptr [rip + 0x26de908]    ; IAT MSVCP140.dll!?cerr@std@@3V?$basic_ostream@DU?$char_traits@D@std@@@1@A
+001f31e8  488d1559f3db01           lea      rdx, [rip + 0x1dbf359]    ; str@1fb2548 'use_legacy_ahrs='
+001f31ef  e8e789e1ff               call     0xbbdb
+001f31f4  80bb9501000000           cmp      byte ptr [rbx + 0x195], 0
+001f31fb  488bd7                   mov      rdx, rdi

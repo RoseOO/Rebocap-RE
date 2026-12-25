@@ -1,0 +1,56 @@
+CLASS <class 'manager.firmware_manager.FirmwareManager'>
+dictkeys ['__doc__', '__init__', '__module__', '_finish', '_pyside6_workaround__finish', '_pyside6_workaround__snapshot_finished', '_pyside6_workaround__versions', '_pyside6_workaround_set_snapshot', '_snapshot_finished', '_update', '_versions', 'cancel', 'check_versions', 'completed', 'load_versions', 'progress', 'replug_requested', 'request_shutdown', 'set_snapshot', 'snapshot_ready', 'start', 'state_changed', 'staticMetaObject', 'versions_ready']
+  __doc__ type=<class 'NoneType'>
+  __init__ type=<class 'compiled_function'> args=('self', 'driver', 'device_status', 'submit', 'notify', 'node_name', 'parent', '__class__') argcount=7 defaults=(None,)
+  __module__ type=<class 'str'> value='manager.firmware_manager'
+  _finish type=<class 'compiled_function'> args=('self', 'target', 'result', 'error', 'success', 'failed', 'message') argcount=4 defaults=None
+  _pyside6_workaround__finish type=<class 'compiled_function'> args=('self', 'target', 'result', 'error', 'success', 'failed', 'message') argcount=4 defaults=None
+  _pyside6_workaround__snapshot_finished type=<class 'compiled_function'> args=('self', 'snapshot') argcount=2 defaults=None
+  _pyside6_workaround__versions type=<class 'compiled_function'> args=('self', 'tracker', 'receiver') argcount=3 defaults=None
+  _pyside6_workaround_set_snapshot type=<class 'compiled_function'> args=('self', 'snapshot') argcount=2 defaults=None
+  _snapshot_finished type=<class 'compiled_function'> args=('self', 'snapshot') argcount=2 defaults=None
+  _update type=<class 'compiled_function'> args=('self', 'target', 'version', 'nodes', 'DDM', 'prefix', 'stream', 'data', 'actual_version', 'result', 'error') argcount=4 defaults=None
+  _versions type=<class 'compiled_function'> args=('self', 'tracker', 'receiver') argcount=3 defaults=None
+  cancel type=<class 'compiled_function'> args=('self',) argcount=1 defaults=None
+  check_versions type=<class 'compiled_function'> args=('self', 'names', 'connected', 'read') argcount=1 defaults=None
+  completed type=<class 'PySide6.QtCore.Signal'>
+  load_versions type=<class 'compiled_function'> args=('self', 'force', 'read') argcount=2 defaults=(False,)
+  progress type=<class 'PySide6.QtCore.Signal'>
+  replug_requested type=<class 'PySide6.QtCore.Signal'>
+  request_shutdown type=<class 'compiled_function'> args=('self',) argcount=1 defaults=None
+  set_snapshot type=<class 'compiled_function'> args=('self', 'snapshot') argcount=2 defaults=None
+  snapshot_ready type=<class 'PySide6.QtCore.Signal'>
+  start type=<class 'compiled_function'> args=('self', 'target', 'version', 'versions', 'nodes', 'weak_signal', 'node', 'info', 'signals', 'message', 'error') argcount=3 defaults=None
+  state_changed type=<class 'PySide6.QtCore.Signal'>
+  staticMetaObject type=<class 'PySide6.QtCore.QMetaObject'>
+  versions_ready type=<class 'PySide6.QtCore.Signal'>
+INSTANCES
+count 1
+instance <manager.firmware_manager.FirmwareManager(0x1e37517d620) at 0x000001E3000C5FC0>
+   snapshot_ready = <PySide6.QtCore.SignalInstance snapshot_ready(PyObject) at 0x000001E3011C6D30>
+   versions_ready = <PySide6.QtCore.SignalInstance versions_ready(PyObject,PyObject) at 0x000001E3011C6DB0>
+   progress = <PySide6.QtCore.SignalInstance progress(QString,double) at 0x000001E3011C6DF0>
+   completed = <PySide6.QtCore.SignalInstance completed(QString,PyObject,QString) at 0x000001E3011C69B0>
+   state_changed = <PySide6.QtCore.SignalInstance state_changed() at 0x000001E3011C6E30>
+   replug_requested = <PySide6.QtCore.SignalInstance replug_requested() at 0x000001E3011C6E70>
+   destroyed = <PySide6.QtCore.SignalInstance destroyed() at 0x000001E3011C6EB0>
+   objectNameChanged = <PySide6.QtCore.SignalInstance objectNameChanged(QString) at 0x000001E3011C6F30>
+   driver = <drive.pri_driver.ReadUtil object at 0x000001E372435C10>
+   device_status = <manager.device_status.DeviceStatus object at 0x000001E3009CEE50>
+   submit = <bound method ThreadPoolExecutor.submit of <concurrent.futures.thread.ThreadPoolExecutor object at 0x000001E3009CEEB0>>
+   notify = <bound compiled_method UiManager.show_toast_and_log of <manager.ui_manager.UiManager(0x1e3063cc080) at 0x000001E3000A5440>>
+   node_name = <bound compiled_method HardwarePanel.get_node_name of <views.hardware_panel.HardwarePanel(0x1e3050891e0) at 0x000001E3762DF280>>
+   available_firmware_info = [18, 16, 15, 7]
+   available_host_firmware_info = [9, 7]
+   is_updating_firmware = False
+   firm_info_inited = True
+   _firmware_info_loading = False
+   _refresh_versions_after_update = False
+   _snapshot_loading = False
+   can_start = <compiled_function UiManager.__init__.<locals>.<lambda> at 0x000001E3011DED40>
+   closing = False
+   _active_firmware_target = None
+   _firmware_dialog_progress = {'tracker': 0.0, 'receiver': 0.0}
+   snapshot = {'trackers': [{'node_id': 0, 'version': 18}, {'node_id': 1, 'version': 18}, {'node_id': 2, 'version': 18}, {'node_id': 3, 'version': 18}, {'node_id': 4, 'version': 18}, {'node_id': 7, 'version': 18}], 'online_nodes': (0, 1, 2, 3, 4, 7), 'receiver_version': 9, 'receiver_version_checked': True, 'receiver_connected': True}
+   cancel_event = <threading.Event object at 0x000001E3011CE7F0>
+   __METAOBJECT__ = <capsule object NULL at 0x000001E3011CEC30>

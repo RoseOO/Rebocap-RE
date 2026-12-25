@@ -1,0 +1,89 @@
+{
+  "update_ts": 1796425112.840136,
+  "devices": [
+    {
+      "node": 0,
+      "rgb": [
+        0,
+        40,
+        0
+      ],
+      "anti_magnet_mode": true,
+      "anti_magnet_strength": 12,
+      "rf_power_level": 18,
+      "battery_voltage": 3.970034122467041,
+      "replace_node": -1,
+      "current_node_name": "Waist"
+    },
+    {
+      "node": 1,
+      "rgb": [
+        0,
+        40,
+        0
+      ],
+      "anti_magnet_mode": true,
+      "anti_magnet_strength": 12,
+      "rf_power_level": 18,
+      "battery_voltage": 3.9639992713928223,
+      "replace_node": -1,
+      "current_node_name": "Left Upper Leg"
+    },
+    {
+      "node": 2,
+      "rgb": [
+        0,
+        40,
+        0
+      ],
+      "anti_magnet_mode": true,
+      "anti_magnet_strength": 12,
+      "rf_power_level": 18,
+      "battery_voltage": 3.964000701904297,
+      "replace_node": -1,
+      "current_node_name": "Right Upper Leg"
+    },
+    {
+      "node": 3,
+      "rgb": [
+        0,
+        40,
+        0
+      ],
+      "anti_magnet_mode": true,
+      "anti_magnet_strength": 12,
+      "rf_power_level": 18,
+      "battery_voltage": 3.985999822616577,
+      "replace_node": -1,
+      "current_node_name": "Left Lower Leg"
+    },
+    {
+      "node": 4,
+      "rgb": [
+        0,
+        40,
+        0
+      ],
+      "anti_magnet_mode": true,
+      "anti_magnet_strength": 12,
+      "rf_power_level": 18,
+      "battery_voltage": 3.9910006523132324,
+      "replace_node": -1,
+      "current_node_name": "Right Lower Leg"
+    },
+    {
+      "node": 7,
+      "rgb": [
+        0,
+        40,
+        0
+      ],
+      "anti_magnet_mode": true,
+      "anti_magnet_strength": 12,
+      "rf_power_level": 18,
+      "battery_voltage": 3.970000743865967,
+      "replace_node": -1,
+      "current_node_name": "Chest"
+    }
+  ]
+}

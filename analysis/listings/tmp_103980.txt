@@ -1,0 +1,27 @@
+; func ['0x103980', '0x1039f5']
+00103980  48895c2408               mov      qword ptr [rsp + 8], rbx
+00103985  48896c2410               mov      qword ptr [rsp + 0x10], rbp
+0010398a  4889742418               mov      qword ptr [rsp + 0x18], rsi
+0010398f  57                       push     rdi
+00103990  4883ec20                 sub      rsp, 0x20
+00103994  488bf9                   mov      rdi, rcx
+00103997  498bd8                   mov      rbx, r8
+0010399a  4881c110b10000           add      rcx, 0xb110
+001039a1  488bea                   mov      rbp, rdx
+001039a4  e8bebaf4ff               call     0x4f467
+001039a9  0f108780b00000           movups   xmm0, xmmword ptr [rdi + 0xb080]
+001039b0  488d8f10b10000           lea      rcx, [rdi + 0xb110]
+001039b7  0f1103                   movups   xmmword ptr [rbx], xmm0
+001039ba  0f108f90b00000           movups   xmm1, xmmword ptr [rdi + 0xb090]
+001039c1  0f114b10                 movups   xmmword ptr [rbx + 0x10], xmm1
+001039c5  0f1087b0b00000           movups   xmm0, xmmword ptr [rdi + 0xb0b0]
+001039cc  0f114500                 movups   xmmword ptr [rbp], xmm0
+001039d0  488b87c0b00000           mov      rax, qword ptr [rdi + 0xb0c0]
+001039d7  48894510                 mov      qword ptr [rbp + 0x10], rax
+001039db  e8c3c3f5ff               call     0x5fda3
+001039e0  488b5c2430               mov      rbx, qword ptr [rsp + 0x30]
+001039e5  488b6c2438               mov      rbp, qword ptr [rsp + 0x38]
+001039ea  488b742440               mov      rsi, qword ptr [rsp + 0x40]
+001039ef  4883c420                 add      rsp, 0x20
+001039f3  5f                       pop      rdi
+001039f4  c3                       ret      

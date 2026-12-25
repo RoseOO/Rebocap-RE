@@ -1,0 +1,201 @@
+; func ['0xbe040', '0xbe315']
+000be040  48895c2408               mov      qword ptr [rsp + 8], rbx
+000be045  55                       push     rbp
+000be046  56                       push     rsi
+000be047  57                       push     rdi
+000be048  4156                     push     r14
+000be04a  4157                     push     r15
+000be04c  488bec                   mov      rbp, rsp
+000be04f  4883ec60                 sub      rsp, 0x60
+000be053  488bc2                   mov      rax, rdx
+000be056  4533ff                   xor      r15d, r15d
+000be059  4c897d40                 mov      qword ptr [rbp + 0x40], r15
+000be05d  4c897d48                 mov      qword ptr [rbp + 0x48], r15
+000be061  4c897dd0                 mov      qword ptr [rbp - 0x30], r15
+000be065  4c897dd8                 mov      qword ptr [rbp - 0x28], r15
+000be069  488d4dd8                 lea      rcx, [rbp - 0x28]
+000be06d  48894c2428               mov      qword ptr [rsp + 0x28], rcx
+000be072  488d4dd0                 lea      rcx, [rbp - 0x30]
+000be076  48894c2420               mov      qword ptr [rsp + 0x20], rcx
+000be07b  4c8d4d48                 lea      r9, [rbp + 0x48]
+000be07f  4c8d4540                 lea      r8, [rbp + 0x40]
+000be083  488d1592f1ed01           lea      rdx, [rip + 0x1edf192]    ; 1f9d21c 'OOOO'
+000be08a  488bc8                   mov      rcx, rax
+000be08d  ff15555c8102             call     qword ptr [rip + 0x2815c55]    ; IAT python38.dll!_PyArg_ParseTuple_SizeT
+000be093  488b4d40                 mov      rcx, qword ptr [rbp + 0x40]
+000be097  ff15d35c8102             call     qword ptr [rip + 0x2815cd3]    ; IAT python38.dll!PyLong_AsVoidPtr
+000be09d  488bf0                   mov      rsi, rax
+000be0a0  488b4d48                 mov      rcx, qword ptr [rbp + 0x48]
+000be0a4  ff15e65c8102             call     qword ptr [rip + 0x2815ce6]    ; IAT python38.dll!PyLong_AsLong
+000be0aa  448bf0                   mov      r14d, eax
+000be0ad  488b4dd0                 mov      rcx, qword ptr [rbp - 0x30]
+000be0b1  ff15d95c8102             call     qword ptr [rip + 0x2815cd9]    ; IAT python38.dll!PyLong_AsLong
+000be0b7  4863d8                   movsxd   rbx, eax
+000be0ba  488b4dd8                 mov      rcx, qword ptr [rbp - 0x28]
+000be0be  ff15cc5c8102             call     qword ptr [rip + 0x2815ccc]    ; IAT python38.dll!PyLong_AsLong
+000be0c4  83fb07                   cmp      ebx, 7
+000be0c7  774a                     ja       0xbe113
+000be0c9  4c8d05301ff4ff           lea      r8, [rip - 0xbe0d0]    ; 0 
+000be0d0  418b9498b0e20b00         mov      edx, dword ptr [r8 + rbx*4 + 0xbe2b0]
+000be0d8  4903d0                   add      rdx, r8
+000be0db  ffe2                     jmp      rdx
+000be0dd  418bdf                   mov      ebx, r15d
+000be0e0  eb34                     jmp      0xbe116
+000be0e2  bb01000000               mov      ebx, 1
+000be0e7  eb2d                     jmp      0xbe116
+000be0e9  bb02000000               mov      ebx, 2
+000be0ee  eb26                     jmp      0xbe116
+000be0f0  bb03000000               mov      ebx, 3
+000be0f5  eb1f                     jmp      0xbe116
+000be0f7  bb04000000               mov      ebx, 4
+000be0fc  eb18                     jmp      0xbe116
+000be0fe  bb05000000               mov      ebx, 5
+000be103  eb11                     jmp      0xbe116
+000be105  bb06000000               mov      ebx, 6
+000be10a  eb0a                     jmp      0xbe116
+000be10c  bb07000000               mov      ebx, 7
+000be111  eb03                     jmp      0xbe116
+000be113  8b5d40                   mov      ebx, dword ptr [rbp + 0x40]
+000be116  4863f8                   movsxd   rdi, eax
+000be119  0f57c0                   xorps    xmm0, xmm0
+000be11c  4c897df0                 mov      qword ptr [rbp - 0x10], r15
+000be120  f30f7f45e0               movdqu   xmmword ptr [rbp - 0x20], xmm0
+000be125  83fb03                   cmp      ebx, 3
+000be128  0f859a000000             jne      0xbe1c8
+000be12e  488bce                   mov      rcx, rsi
+000be131  e83aaff4ff               call     0x9070
+000be136  488d4de0                 lea      rcx, [rbp - 0x20]
+000be13a  48894c2420               mov      qword ptr [rsp + 0x20], rcx
+000be13f  4c8bcf                   mov      r9, rdi
+000be142  448bc3                   mov      r8d, ebx
+000be145  410fb6d6                 movzx    edx, r14b
+000be149  488bc8                   mov      rcx, rax
+000be14c  e8e1f1f4ff               call     0xd332
+000be151  84c0                     test     al, al
+000be153  7513                     jne      0xbe168
+000be155  488b053c5b8102           mov      rax, qword ptr [rip + 0x2815b3c]    ; IAT python38.dll!_Py_NoneStruct
+000be15c  48ff00                   inc      qword ptr [rax]
+000be15f  488b1d325b8102           mov      rbx, qword ptr [rip + 0x2815b32]    ; IAT python38.dll!_Py_NoneStruct
+000be166  eb18                     jmp      0xbe180
+000be168  488b55e8                 mov      rdx, qword ptr [rbp - 0x18]
+000be16c  488b4de0                 mov      rcx, qword ptr [rbp - 0x20]
+000be170  482bd1                   sub      rdx, rcx
+000be173  4883e2f0                 and      rdx, 0xfffffffffffffff0
+000be177  ff15035c8102             call     qword ptr [rip + 0x2815c03]    ; IAT python38.dll!PyBytes_FromStringAndSize
+000be17d  488bd8                   mov      rbx, rax
+000be180  488b4de0                 mov      rcx, qword ptr [rbp - 0x20]
+000be184  4885c9                   test     rcx, rcx
+000be187  0f8409010000             je       0xbe296
+000be18d  488b55f0                 mov      rdx, qword ptr [rbp - 0x10]
+000be191  482bd1                   sub      rdx, rcx
+000be194  4883e2f0                 and      rdx, 0xfffffffffffffff0
+000be198  488bc1                   mov      rax, rcx
+000be19b  4881fa00100000           cmp      rdx, 0x1000
+000be1a2  0f82e9000000             jb       0xbe291
+000be1a8  4883c227                 add      rdx, 0x27
+000be1ac  488b49f8                 mov      rcx, qword ptr [rcx - 8]
+000be1b0  482bc1                   sub      rax, rcx
+000be1b3  4883c0f8                 add      rax, -8
+000be1b7  4883f81f                 cmp      rax, 0x1f
+000be1bb  0f86d0000000             jbe      0xbe291
+000be1c1  ff1591528102             call     qword ptr [rip + 0x2815291]    ; IAT api-ms-win-crt-runtime-l1-1-0.dll!_invalid_parameter_noinfo_noreturn
+000be1c7  90                       nop      
+000be1c8  488bce                   mov      rcx, rsi
+000be1cb  e8a0aef4ff               call     0x9070
+000be1d0  488d4de0                 lea      rcx, [rbp - 0x20]
+000be1d4  48894c2420               mov      qword ptr [rsp + 0x20], rcx
+000be1d9  4c8bcf                   mov      r9, rdi
+000be1dc  448bc3                   mov      r8d, ebx
+000be1df  410fb6d6                 movzx    edx, r14b
+000be1e3  488bc8                   mov      rcx, rax
+000be1e6  e80f33f5ff               call     0x114fa
+000be1eb  48bfabaaaaaaaaaaaa2a     movabs   rdi, 0x2aaaaaaaaaaaaaab
+000be1f5  84c0                     test     al, al
+000be1f7  7513                     jne      0xbe20c
+000be1f9  488b05985a8102           mov      rax, qword ptr [rip + 0x2815a98]    ; IAT python38.dll!_Py_NoneStruct
+000be200  48ff00                   inc      qword ptr [rax]
+000be203  488b1d8e5a8102           mov      rbx, qword ptr [rip + 0x2815a8e]    ; IAT python38.dll!_Py_NoneStruct
+000be20a  eb2f                     jmp      0xbe23b
+000be20c  488b55e8                 mov      rdx, qword ptr [rbp - 0x18]
+000be210  488b4de0                 mov      rcx, qword ptr [rbp - 0x20]
+000be214  482bd1                   sub      rdx, rcx
+000be217  488bc7                   mov      rax, rdi
+000be21a  48f7ea                   imul     rdx
+000be21d  48d1fa                   sar      rdx, 1
+000be220  488bc2                   mov      rax, rdx
+000be223  48c1e83f                 shr      rax, 0x3f
+000be227  4803d0                   add      rdx, rax
+000be22a  488d1452                 lea      rdx, [rdx + rdx*2]
+000be22e  48c1e202                 shl      rdx, 2
+000be232  ff15485b8102             call     qword ptr [rip + 0x2815b48]    ; IAT python38.dll!PyBytes_FromStringAndSize
+000be238  488bd8                   mov      rbx, rax
+000be23b  4c8b45e0                 mov      r8, qword ptr [rbp - 0x20]
+000be23f  4d85c0                   test     r8, r8
+000be242  7452                     je       0xbe296
+000be244  488b4df0                 mov      rcx, qword ptr [rbp - 0x10]
+000be248  492bc8                   sub      rcx, r8
+000be24b  488bc7                   mov      rax, rdi
+000be24e  48f7e9                   imul     rcx
+000be251  48d1fa                   sar      rdx, 1
+000be254  488bc2                   mov      rax, rdx
+000be257  48c1e83f                 shr      rax, 0x3f
+000be25b  4803d0                   add      rdx, rax
+000be25e  488d1452                 lea      rdx, [rdx + rdx*2]
+000be262  48c1e202                 shl      rdx, 2
+000be266  498bc0                   mov      rax, r8
+000be269  4881fa00100000           cmp      rdx, 0x1000
+000be270  721c                     jb       0xbe28e
+000be272  4883c227                 add      rdx, 0x27
+000be276  4d8b40f8                 mov      r8, qword ptr [r8 - 8]
+000be27a  492bc0                   sub      rax, r8
+000be27d  4883c0f8                 add      rax, -8
+000be281  4883f81f                 cmp      rax, 0x1f
+000be285  7607                     jbe      0xbe28e
+000be287  ff15cb518102             call     qword ptr [rip + 0x28151cb]    ; IAT api-ms-win-crt-runtime-l1-1-0.dll!_invalid_parameter_noinfo_noreturn
+000be28d  cc                       int3     
+000be28e  498bc8                   mov      rcx, r8
+000be291  e865c8f9ff               call     0x5aafb
+000be296  488bc3                   mov      rax, rbx
+000be299  488b9c2490000000         mov      rbx, qword ptr [rsp + 0x90]
+000be2a1  4883c460                 add      rsp, 0x60
+000be2a5  415f                     pop      r15
+000be2a7  415e                     pop      r14
+000be2a9  5f                       pop      rdi
+000be2aa  5e                       pop      rsi
+000be2ab  5d                       pop      rbp
+000be2ac  c3                       ret      
+000be2ad  0f1f00                   nop      dword ptr [rax]
+000be2b0  dde0                     fucom    st(0)
+000be2b2  0b00                     or       eax, dword ptr [rax]
+000be2b4  e2e0                     loop     0xbe296
+000be2b6  0b00                     or       eax, dword ptr [rax]
+000be2b8  e9e00b00f0               jmp      0xfffffffff00bee9d
+000be2bd  e00b                     loopne   0xbe2ca
+000be2bf  00f7                     add      bh, dh
+000be2c1  e00b                     loopne   0xbe2ce
+000be2c3  00fe                     add      dh, bh
+000be2c5  e00b                     loopne   0xbe2d2
+000be2c7  0005e10b000c             add      byte ptr [rip + 0xc000be1], al    ; c0beeae 
+000be2cd  e10b                     loope    0xbe2da
+000be2cf  004889                   add      byte ptr [rax - 0x77], cl
+000be2d2  5c                       pop      rsp
+000be2d3  2408                     and      al, 8
+000be2d5  57                       push     rdi
+000be2d6  4883ec20                 sub      rsp, 0x20
+000be2da  488b02                   mov      rax, qword ptr [rdx]
+000be2dd  488bd9                   mov      rbx, rcx
+000be2e0  48c70200000000           mov      qword ptr [rdx], 0
+000be2e7  488b39                   mov      rdi, qword ptr [rcx]
+000be2ea  488901                   mov      qword ptr [rcx], rax
+000be2ed  4885ff                   test     rdi, rdi
+000be2f0  7415                     je       0xbe307
+000be2f2  488bcf                   mov      rcx, rdi
+000be2f5  e8b08bf5ff               call     0x16eaa
+000be2fa  ba00090000               mov      edx, 0x900
+000be2ff  488bcf                   mov      rcx, rdi
+000be302  e8f4c7f9ff               call     0x5aafb
+000be307  488bc3                   mov      rax, rbx
+000be30a  488b5c2430               mov      rbx, qword ptr [rsp + 0x30]
+000be30f  4883c420                 add      rsp, 0x20
+000be313  5f                       pop      rdi
+000be314  c3                       ret      

@@ -1,0 +1,103 @@
+; func ['0x150980', '0x150b2b']
+00150980  48895c2418               mov      qword ptr [rsp + 0x18], rbx
+00150985  4889742420               mov      qword ptr [rsp + 0x20], rsi
+0015098a  57                       push     rdi
+0015098b  4883ec40                 sub      rsp, 0x40
+0015098f  488bf9                   mov      rdi, rcx
+00150992  488b4910                 mov      rcx, qword ptr [rcx + 0x10]
+00150996  4885c9                   test     rcx, rcx
+00150999  7424                     je       0x1509bf
+0015099b  41b908000000             mov      r9d, 8
+001509a1  488d15d8a86402           lea      rdx, [rip + 0x264a8d8]    ; 279b280 (..data)
+001509a8  41b800040000             mov      r8d, 0x400
+001509ae  e80787f1ff               call     0x690ba
+001509b3  8bf0                     mov      esi, eax
+001509b5  85c0                     test     eax, eax
+001509b7  0f882f010000             js       0x150aec
+001509bd  eb22                     jmp      0x1509e1
+001509bf  488b4f08                 mov      rcx, qword ptr [rdi + 8]
+001509c3  4885c9                   test     rcx, rcx
+001509c6  0f8410010000             je       0x150adc
+001509cc  41b800040000             mov      r8d, 0x400
+001509d2  488d15a7a86402           lea      rdx, [rip + 0x264a8a7]    ; 279b280 (..data)
+001509d9  e820c0f1ff               call     0x6c9fe
+001509de  488bf0                   mov      rsi, rax
+001509e1  4c8b8760030000           mov      r8, qword ptr [rdi + 0x360]
+001509e8  48b877be9f1a2fdd2406     movabs   rax, 0x624dd2f1a9fbe77
+001509f2  49f7e0                   mul      r8
+001509f5  498bc8                   mov      rcx, r8
+001509f8  482bca                   sub      rcx, rdx
+001509fb  48d1e9                   shr      rcx, 1
+001509fe  4803ca                   add      rcx, rdx
+00150a01  48c1e909                 shr      rcx, 9
+00150a05  4869c9e8030000           imul     rcx, rcx, 0x3e8
+00150a0c  4c3bc1                   cmp      r8, rcx
+00150a0f  7529                     jne      0x150a3a
+00150a11  4d85c0                   test     r8, r8
+00150a14  7410                     je       0x150a26
+00150a16  33c0                     xor      eax, eax
+00150a18  48898768030000           mov      qword ptr [rdi + 0x368], rax
+00150a1f  48898770030000           mov      qword ptr [rdi + 0x370], rax
+00150a26  488d4c2450               lea      rcx, [rsp + 0x50]
+00150a2b  e8275fefff               call     0x46957
+00150a30  488b08                   mov      rcx, qword ptr [rax]
+00150a33  48898f78030000           mov      qword ptr [rdi + 0x378], rcx
+00150a3a  4c63c6                   movsxd   r8, esi
+00150a3d  b801000000               mov      eax, 1
+00150a42  66490f6ec0               movq     xmm0, r8
+00150a47  66480f6ec8               movq     xmm1, rax
+00150a4c  660f6cc8                 punpcklqdq xmm1, xmm0
+00150a50  f30f6f8760030000         movdqu   xmm0, xmmword ptr [rdi + 0x360]
+00150a58  660fd4c8                 paddq    xmm1, xmm0
+00150a5c  f30f7f8f60030000         movdqu   xmmword ptr [rdi + 0x360], xmm1
+00150a64  85f6                     test     esi, esi
+00150a66  7474                     je       0x150adc
+00150a68  488d1511a86402           lea      rdx, [rip + 0x264a811]    ; 279b280 (..data)
+00150a6f  48896c2458               mov      qword ptr [rsp + 0x58], rbp
+00150a74  488d4f18                 lea      rcx, [rdi + 0x18]
+00150a78  e83aaeefff               call     0x4b8b7
+00150a7d  488d4f18                 lea      rcx, [rdi + 0x18]
+00150a81  e8ff3beeff               call     0x34685
+00150a86  488b4808                 mov      rcx, qword ptr [rax + 8]
+00150a8a  482b08                   sub      rcx, qword ptr [rax]
+00150a8d  48c1f905                 sar      rcx, 5
+00150a91  48018f70030000           add      qword ptr [rdi + 0x370], rcx
+00150a98  488b18                   mov      rbx, qword ptr [rax]
+00150a9b  488b6808                 mov      rbp, qword ptr [rax + 8]
+00150a9f  483bdd                   cmp      rbx, rbp
+00150aa2  7433                     je       0x150ad7
+00150aa4  488b07                   mov      rax, qword ptr [rdi]
+00150aa7  488bd3                   mov      rdx, rbx
+00150aaa  488bcf                   mov      rcx, rdi
+00150aad  ff5008                   call     qword ptr [rax + 8]
+00150ab0  4c8bc3                   mov      r8, rbx
+00150ab3  488d542420               lea      rdx, [rsp + 0x20]
+00150ab8  488d4f60                 lea      rcx, [rdi + 0x60]
+00150abc  e84becedff               call     0x2f70c
+00150ac1  488b07                   mov      rax, qword ptr [rdi]
+00150ac4  488d542420               lea      rdx, [rsp + 0x20]
+00150ac9  488bcf                   mov      rcx, rdi
+00150acc  ff10                     call     qword ptr [rax]
+00150ace  4883c320                 add      rbx, 0x20
+00150ad2  483bdd                   cmp      rbx, rbp
+00150ad5  75cd                     jne      0x150aa4
+00150ad7  488b6c2458               mov      rbp, qword ptr [rsp + 0x58]
+00150adc  488b5c2460               mov      rbx, qword ptr [rsp + 0x60]
+00150ae1  488b742468               mov      rsi, qword ptr [rsp + 0x68]
+00150ae6  4883c440                 add      rsp, 0x40
+00150aea  5f                       pop      rdi
+00150aeb  c3                       ret      
+00150aec  488d4f10                 lea      rcx, [rdi + 0x10]
+00150af0  e80b32f0ff               call     0x53d00
+00150af5  488bc8                   mov      rcx, rax
+00150af8  e8e85deeff               call     0x368e5
+00150afd  33d2                     xor      edx, edx
+00150aff  488d4f10                 lea      rcx, [rdi + 0x10]
+00150b03  e8a501ecff               call     0x10cad
+00150b08  488d15e1d9e401           lea      rdx, [rip + 0x1e4d9e1]    ; 1f9e4f0 'Vendor USB device disconnected'
+00150b0f  488d4c2420               lea      rcx, [rsp + 0x20]
+00150b14  e81dddf0ff               call     0x5e836
+00150b19  488d15b0955802           lea      rdx, [rip + 0x25895b0]    ; 26da0d0 (..rdata)
+00150b20  488d4c2420               lea      rcx, [rsp + 0x20]
+00150b25  e8844ff700               call     0x10c5aae
+00150b2a  cc                       int3     

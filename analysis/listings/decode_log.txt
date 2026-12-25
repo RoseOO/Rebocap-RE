@@ -1,0 +1,33 @@
+decode_file_tobytes sec='fw' split=524288 ERR FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Games\\AppData\\Local\\Temp\\opencode\\rebocap-fw\\out\\61ade6e1fd29e62fd0e8'
+============================================================
+firm_7 rawlen=42192 result type=<class 'tuple'> len=2
+  [0] bytes len=64112 head=25a00000000000000000000000000000000000000000000070fa000000000000
+  [1] <class 'int'> '7'
+  wrote firm_7.bin
+============================================================
+firm_15 rawlen=61136 result type=<class 'tuple'> len=2
+  [0] bytes len=89236 head=25a000000000000000000000000000000000000000000000945c010000000000
+  [1] <class 'int'> '15'
+  wrote firm_15.bin
+============================================================
+firm_16 rawlen=61504 result type=<class 'tuple'> len=2
+  [0] bytes len=89460 head=25a000000000000000000000000000000000000000000000745d010000000000
+  [1] <class 'int'> '16'
+  wrote firm_16.bin
+decode_file_tobytes sec='fw' split=65536 ERR FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Games\\AppData\\Local\\Temp\\opencode\\rebocap-fw\\out\\61ade6e1fd29e62fd0e8'
+============================================================
+firm_18 rawlen=46688 result type=<class 'tuple'> len=2
+  [0] bytes len=65977 head=25a000000000000000000000000000000000000000000000b901010000000000
+  [1] <class 'int'> '18'
+  wrote firm_18.bin
+============================================================
+host_firm_7 rawlen=18464 result type=<class 'tuple'> len=2
+  [0] bytes len=31712 head=25a000000000000000000000000000000000000000000000e07b000000000000
+  [1] <class 'int'> '7'
+  wrote host_firm_7.bin
+decode_file_tobytes sec='fw' split=32768 ERR FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Games\\AppData\\Local\\Temp\\opencode\\rebocap-fw\\out\\61ade6e1fd29e62fd0e8'
+============================================================
+host_firm_9 rawlen=19824 result type=<class 'tuple'> len=2
+  [0] bytes len=28321 head=25a000000000000000000000000000000000000000000000a16e000000000000
+  [1] <class 'int'> '9'
+  wrote host_firm_9.bin

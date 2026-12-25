@@ -1,0 +1,33 @@
+; func ['0x1180b0', '0x118134']
+001180b0  4889742410               mov      qword ptr [rsp + 0x10], rsi
+001180b5  57                       push     rdi
+001180b6  4883ec20                 sub      rsp, 0x20
+001180ba  0fb602                   movzx    eax, byte ptr [rdx]
+001180bd  488bf2                   mov      rsi, rdx
+001180c0  240f                     and      al, 0xf
+001180c2  488bf9                   mov      rdi, rcx
+001180c5  3c0f                     cmp      al, 0xf
+001180c7  7560                     jne      0x118129
+001180c9  4883b9d8c4000000         cmp      qword ptr [rcx + 0xc4d8], 0
+001180d1  7456                     je       0x118129
+001180d3  4883b9e8c4000000         cmp      qword ptr [rcx + 0xc4e8], 0
+001180db  744c                     je       0x118129
+001180dd  48895c2430               mov      qword ptr [rsp + 0x30], rbx
+001180e2  ff1550bb7b02             call     qword ptr [rip + 0x27bbb50]    ; IAT python38.dll!PyGILState_Ensure
+001180e8  488b8fd8c40000           mov      rcx, qword ptr [rdi + 0xc4d8]
+001180ef  4c8d0dd25be801           lea      r9, [rip + 0x1e85bd2]    ; 1f9dcc8 'usb_callback'
+001180f6  41b820000000             mov      r8d, 0x20
+001180fc  488bd6                   mov      rdx, rsi
+001180ff  8bd8                     mov      ebx, eax
+00118101  e85a5d0100               call     0x12de60    ; func 12de60
+00118106  488b8fe8c40000           mov      rcx, qword ptr [rdi + 0xc4e8]
+0011810d  4c8d05b45be801           lea      r8, [rip + 0x1e85bb4]    ; 1f9dcc8 'usb_callback'
+00118114  488bd0                   mov      rdx, rax
+00118117  e8142dffff               call     0x10ae30    ; func 10ae30
+0011811c  8bcb                     mov      ecx, ebx
+0011811e  ff150cbb7b02             call     qword ptr [rip + 0x27bbb0c]    ; IAT python38.dll!PyGILState_Release
+00118124  488b5c2430               mov      rbx, qword ptr [rsp + 0x30]
+00118129  488b742438               mov      rsi, qword ptr [rsp + 0x38]
+0011812e  4883c420                 add      rsp, 0x20
+00118132  5f                       pop      rdi
+00118133  c3                       ret      

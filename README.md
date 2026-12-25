@@ -1,0 +1,131 @@
+# Rebocap Tracker Reverse Engineering
+
+Protocol, firmware and app reverse-engineering notes, tools, captures and decrypted firmware for the **Rebocap VR trackers** (USB dongle `VID_248A:PID_8002`, tracker firmware v7–v19, dongle firmware v7–v10).
+
+The goal of this work is native support for Rebocap trackers in [SlimeVR](https://github.com/SlimeVR/SlimeVR-Server) without the Rebocap app or a UDP bridge.
+
+> **Native SlimeVR fork:** [RoseOO/SlimeVR-Server](https://github.com/RoseOO/SlimeVR-Server) — adds native Rebocap support in SlimeVR Server (orientation, magnetometer, battery, RSSI, RGB LEDs, calibration, tap gestures, identify/calibration UI).
+
+## Key findings
+
+### USB / dongle wire format
+
+- 36-byte frames: `AE AE <32-byte body> FA FA` (dongle → host), `EA EA <32-byte body> AF AF` (host → dongle).
+- `body[0]` = type; `body[2]` = node 0..14 (live IMU `0x18`, status/chip-id `0x09`/`0x19`, status `0xE9`/`0xF9`, calibration/control `0x0A`/`0x1A`/`0x2A`/`0x3A`, filler `0x0D`/`0x1D`/`0x2D`/`0x3D`).
+
+### The `0x18` payload is XOR-whitened (why raw decoding looked "glitchy")
+
+Live IMU frames XOR body bytes `0x06..0x1D` with a 16-byte pad and a u16 key:
+
+```
+pad[16] = body[0x0B..0x1A] of the node's latest 0x09/0x19 frame  (the "chip ID")
+k       = u16 LE at body[0x1E..0x1F]                              (0 in all captures)
+for i in 0..15: body[0x06+i] ^= pad[i] ^ k_byte[i&1]
+for i in 0..7 : body[0x16+i] ^= pad[i] ^ k_byte[i&1]
+```
+
+Without this step, quaternion components appear to randomly flip sign during motion (the top bit of the pad is constant, lower bits carry). After un-whitening, **100%** of captured `0x18` frames pass the native unit-norm check (`|q|/30000 ∈ [0.99, 1.01]`), and there is no host-side AHRS or sign-repair filter in the Rebocap stack.
+
+- `body[6..13]` = quaternion W, X, Y, Z as four int16 LE / 30000.
+- `body[14..19]` = accelerometer X, Y, Z (int16 LE, ~4096 LSB/g, ±8 g).
+- `body[20..25]` = magnetometer X, Y, Z (int16 LE, native scale ×0.0015 G per LSB).
+- `body[3]` = link/RSSI metric on `0x09/0x19` (`signed int8 - 110` dBm); `body[4..6]` = raw gyro int8.
+- `0xE9/0xF9` status: `body[0x15..0x16]` = signed 13-bit battery value ×0.05 = percent; `body[0x17..0x18]` = tracker firmware version; `body[0x08]` = RSSI.
+
+### Coordinate frames
+
+- The tracker quaternion is a right-handed **body → earth** rotation with **Z up** (earth frame), covering the tracker's onboard 9-axis AHRS (Mahony/Madgwick-style in tracker firmware, no host fusion).
+- Native Rebocap body frame uses accelerometer/gyro remap `(x, y, z) → (y, x, −z)` (180° about `(1,1,0)/√2`); in that frame local +Z points physically down.
+- SlimeVR world is Y-up right-handed. Correct conversion used in the SlimeVR fork:
+
+```
+q_slimevr = R_x(−90°) * q_raw * R_y(180°)
+```
+
+`R_x(−90°)` maps earth Z-up → SlimeVR Y-up; `R_y(180°)` (`X→−X, Y→Y, Z→−Z`) aligns Rebocap's body axes (blue +Z up, pitch/roll axes) with the physical device.
+
+### Host → dongle commands
+
+All commands use the same 36-byte envelope; `body[0] = pkg_type | (cmd << 4)` (pkg_type 1 for host commands), `body[2]=0xC8`, `body[3]=target node`, `body[4..5]=msg id u16 LE | 0x8000`, payload from `body[10]` (or `body[8]` for trans matrices).
+
+| cmd | name | notes |
+|---|---|---|
+| 1,2,3 | `ACC_OFFSET`, `GYRO_OFFSET`, `MAG_OFFSET` | 3 floats LE at body[10..21]; scale at body[24..27] (1.0, or `mag_scale` for cmd 3); `mag_reject` byte at body[28] (anti-magnetic strength = `41 − value` for 1..40) |
+| 4 | `RGB` | RGB at body[29..31] |
+| 5 | `MERGE_MODE` | merge mode u8 body[22], scale body[24..27]=1.0, mag_reject body[28], CRC16 at body[30..31] |
+| 6,7,8 | `ACC_SCALE`, `GYRO_SCALE`, `MAG_SCALE` | `MsgSyncDataTrans`: 12 × u16 LE at body[8..31] (3×3 pos matrix + 3 neg diagonal); diag = `trunc((x−0.85)*150000)` (0 if x<0.88), offdiag = `trunc(float32(x+0.2)*150000)` |
+| 10 | `AHRS_MODE` | body[0]=0xA1, body[22]=0 or 10 (`use_legacy_ahrs`) |
+| 0x07 (pkg 7) | `SYNC_ORIENTATION` | body[11]=0x24, acc_norm float at body[24..27], mag_norm float at body[28..31] |
+| 0x41 | RGB (same as cmd 4) | confirmed working |
+| 0x27 | wake_up | payload `00 00 b4 00`; sent periodically to keep trackers awake |
+| 0x20 | activate_node | (no payload / app sends per-node RF config) |
+| 0x23 | node ID change | authenticated; see below |
+
+- **CRC16** (merge-mode cmd 5 only): CRC-16/CCITT-FALSE (poly 0x1021, init 0xFFFF) over body bytes `[0, 2, 3, 4, 5, 10..29]`, stored LE at body[30..31].
+- `0x0E/0x1F`-style frames (nibble `F`) are forwarded by the native core to Python (`usb_callback`), not required for live tracking.
+
+### Calibration
+
+The Rebocap app computes calibration host-side and writes it to the tracker:
+
+- **Gyro/acc**: stationary raw gyro/acc histories (`get_hist`), stability checks, `send_gyro_offsets` (cmd 2), `send_gyro_trans` (cmd 7), `send_acc_offsets` (cmd 1), `send_acc_trans` (cmd 6).
+- **Magnetometer**: fit ellipsoid (hard/soft iron) over raw mag samples while rotating; `send_mag_offsets(offsets, mag_scale)` (cmd 3) and `send_mag_trans` (cmd 8). Native applies `mag = trans * (raw − offset) * 0.0015`, `mag_norm = |mag| * mag_scale`.
+- **Orientation reset**: `MsgSyncOrientation` (pkg 7 cmd 0) with measured `(acc_norm, mag_norm)`.
+- **Anti-magnetic / AHRS**: `send_update_mag_reject` re-sends cmd 3 with current mag calibration and `body[28]=41−value`; AHRS merge modes 0..4 via cmd 5 and legacy selector via cmd 10.
+
+See [`docs/calibration_protocol.md`](docs/calibration_protocol.md) for every captured frame and the SlimeVR-side implementation notes.
+
+### Node-ID change (authenticated)
+
+- Real RF node ID is byte `+8` of a 16-byte persistent record (magic `0x0EA3B8AC`) in tracker flash; the dongle mirrors its own host-node id.
+- Command `0x23` (`RX_SYNC_CHANGE_FREQ_ADDR_NODE_ID`) requires target == current ID, `body[10]=0xAE`, `body[11]=0xEF` (or 0xED with CRC16), `body[15]=(0x23+sum(body[2..14]))&0xFF`, a CHECK-2 table sum (satisfiable by sweeping free byte `body[9]`), and `body[16..31]` matching the node's 16-byte **chip ID** (the same value broadcast in `0x09/0x19` frames).
+- Tracker-addressed host frames (`body[3] < 0xC8`) are forwarded verbatim to RF by the dongle's generic path. The dongle's `0x23` handler is a **local-only one-shot host-node config command** for `body[3]` in `0xC8..0xFE` (sets the dongle's own record+8 and does not forward).
+- See [`docs/decomp_nodeid_report.md`](docs/decomp_nodeid_report.md), [`docs/decomp_nodeid_auth_report.md`](docs/decomp_nodeid_auth_report.md) and [`docs/decomp_nodeid_auth_debug.md`](docs/decomp_nodeid_auth_debug.md). A live CHECK-2 sweep on fw v19 (signed `0x23` frames with `body[3]=old_id`, `body[16..31]=chip_id`, sweeping `body[9]` 0..255) did **not** change the tracker in testing; the verify callee at `0x20005960` is outside the decrypted image, so plain chip-ID equality vs a keyed transform is still unproven.
+
+## Repository layout
+
+```
+docs/                         reverse-engineering reports and protocol notes
+  REPORT.md                   initial dongle/protocol report
+  DONGLE_NOTES.md             early dongle notes (some early assumptions superseded)
+  NODE_ID_MAPPING.md          node → body-part mapping observations
+  decomp_native_report.md     rebocap_py.pyd: dispatch, frame parsing, whitening, no host AHRS
+  decomp_firmware_report.md   tracker fw v19 / dongle fw v10: AHRS, packet builder, diffs
+  decomp_app_report.md        Rebocap app Python layer: workers, calibration, config
+  decomp_nodeid_report.md     node-ID change command and firmware handler
+  decomp_nodeid_auth_report.md node-ID auth: key is the chip ID; dongle two-step; sweep plan
+  decomp_nodeid_auth_debug.md post-mortem of failed live sweep: dongle 0x23 is local-only; direct forwarding path
+  calibration_protocol.md     captured calibration/AHRS/anti-mag/RGB/orientation frames
+  hashes.txt                  firmware and image hashes
+firmware/
+  decrypted/                  decrypted tracker firmware (firm_7..firm_19) and dongle firmware (host_firm_7..10)
+  original/                   original (encrypted) firmware images
+tools/                        USB capture, Frida hooks/py-injection, firmware decrypt, Python bridge/remap tools
+analysis/
+  *.py                        helper scripts (capstone/PE/RE analyses, whitening verifier, stats)
+  payloads/                   Frida payloads run inside the Rebocap app for offline encoding/introspection
+  captures/                   raw USB frame captures (idle, motion "wiggle", multi-node, firmware v10)
+  listings/                   disassembly/string/hash listing dumps
+```
+
+> Note: `docs/decomp_app_report.md` §5.2/§7 originally concluded that the app's displayed `Quat` was not the raw `0x18` quaternion. That conclusion was an artifact of comparing against the still-whitened frame; after un-whitening, the app's quaternion matches the tracker's `0x18` quaternion (see the native-core report and `calibration_protocol.md`).
+
+## Using the tools
+
+Requirements: Python 3.10+ (capture/bridge tools), `capstone`, `frida`, `numpy` (for payloads/analysis). Firmware analysis targets Telink TLSR9 RISC-V; native core is x86-64 Windows PE.
+
+- `tools/rb_hook_usb.py` — Frida hook of `WinUsb_WritePipe`/`ReadPipe` to log host ↔ dongle frames.
+- `tools/rb_pyinject.py payload.py` — run Python payloads inside the Rebocap app (requires the app running, CPython 3.8 embedded).
+- `analysis/payloads/*.py` — payloads for message encoding, calibration capture, app introspection.
+- `analysis/verify_whiten.py analysis/captures/dongle_capture_fw10.bin` — verifies un-whitening + norm check.
+- `tools/bruteforce_decrypt.py` — decrypts original tracker/dongle firmware images.
+- `tools/rebocap_slimevr_bridge.py` — early standalone UDP bridge (historical reference; the native SlimeVR fork supersedes it).
+- `analysis/native_re.py`, `analysis/q.py`, `analysis/rv_xref.py` — PE / RISC-V xref and disassembly helpers.
+
+## Related project
+
+- **SlimeVR Server with native Rebocap support:** <https://github.com/RoseOO/SlimeVR-Server>
+
+## Disclaimer
+
+Independent interoperability research. Firmware images and application binaries remain the property of their respective owners (Rebocap / Shenzhen Reborn Technology); decrypted firmware and captures are included solely for protocol analysis and interoperability. No warranty; use at your own risk.

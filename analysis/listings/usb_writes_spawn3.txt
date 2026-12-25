@@ -1,0 +1,18 @@
+spawned and resumed pid 106156
+HOOK {'hook': 'WinUsb_WritePipe', 'addr': '0x7ff9df4555e0'}
+WRITE t=1798206264571 len=36 ret=1
+   0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F  0123456789ABCDEF
+   1d000519a70  ea ea 20 00 c8 04 01 80 00 00 00 00 fe 20 24 26  .. .......... $&
+   1d000519a80  28 2a 74 72 f2 f3 9d 62 dd 2e 00 00 00 00 56 5c  (*tr...b......V\
+   1d000519a90  5f 62 af af                                      _b..
+WRITE t=1798206264604 len=36 ret=1
+   0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F  0123456789ABCDEF
+   1d000518e70  ea ea 20 00 c8 07 02 80 00 00 00 00 b4 d4 da de  .. .............
+   1d000518e80  e3 e7 04 ad 1d 83 15 2c a2 a1 00 00 00 00 26 2d  .......,......&-
+   1d000518e90  33 38 af af                                      38..
+WRITE t=1798206265606 len=36 ret=1
+   0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F  0123456789ABCDEF
+   1d01930b800  ea ea 27 00 c8 c8 03 00 00 00 00 00 00 00 b4 00  ..'.............
+   1d01930b810  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+   1d01930b820  00 00 af af                                      ....
+wrote C:\Users\Rose\src\rebocap\analysis\usb_writes_spawn3.json

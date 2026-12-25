@@ -1,0 +1,13 @@
+; func ['0xc30c0', '0xc30ff']
+000c30c0  4883ec28                 sub      rsp, 0x28
+000c30c4  488bca                   mov      rcx, rdx
+000c30c7  48c744244000000000       mov      qword ptr [rsp + 0x40], 0
+000c30d0  488d157d9ded01           lea      rdx, [rip + 0x1ed9d7d]    ; 1f9ce54 (..rdata)
+000c30d7  4c8d442440               lea      r8, [rsp + 0x40]
+000c30dc  ff15060c8102             call     qword ptr [rip + 0x2810c06]    ; IAT python38.dll!_PyArg_ParseTuple_SizeT
+000c30e2  488b4c2440               mov      rcx, qword ptr [rsp + 0x40]
+000c30e7  ff15830c8102             call     qword ptr [rip + 0x2810c83]    ; IAT python38.dll!PyLong_AsVoidPtr
+000c30ed  488b8868c30000           mov      rcx, qword ptr [rax + 0xc368]
+000c30f4  ff156e0c8102             call     qword ptr [rip + 0x2810c6e]    ; IAT python38.dll!PyLong_FromLongLong
+000c30fa  4883c428                 add      rsp, 0x28
+000c30fe  c3                       ret      

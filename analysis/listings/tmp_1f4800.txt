@@ -1,0 +1,106 @@
+; func ['0x1f4800', '0x1f49a5']
+001f4800  4055                     push     rbp
+001f4802  53                       push     rbx
+001f4803  56                       push     rsi
+001f4804  488d6c24a0               lea      rbp, [rsp - 0x60]
+001f4809  4881ec60010000           sub      rsp, 0x160
+001f4810  488b05e9345102           mov      rax, qword ptr [rip + 0x25134e9]    ; 2707d00 (..data)
+001f4817  4833c4                   xor      rax, rsp
+001f481a  48894540                 mov      qword ptr [rbp + 0x40], rax
+001f481e  807a0800                 cmp      byte ptr [rdx + 8], 0
+001f4822  488bda                   mov      rbx, rdx
+001f4825  488bf1                   mov      rsi, rcx
+001f4828  0f84db040000             je       0x1f4d09
+001f482e  0fb7491e                 movzx    ecx, word ptr [rcx + 0x1e]
+001f4832  0fb7c1                   movzx    eax, cx
+001f4835  6633420d                 xor      ax, word ptr [rdx + 0xd]
+001f4839  66314606                 xor      word ptr [rsi + 6], ax
+001f483d  0fb7c1                   movzx    eax, cx
+001f4840  6633420f                 xor      ax, word ptr [rdx + 0xf]
+001f4844  66314608                 xor      word ptr [rsi + 8], ax
+001f4848  0fb7c1                   movzx    eax, cx
+001f484b  6633460a                 xor      ax, word ptr [rsi + 0xa]
+001f484f  66334211                 xor      ax, word ptr [rdx + 0x11]
+001f4853  6689460a                 mov      word ptr [rsi + 0xa], ax
+001f4857  0fb7460c                 movzx    eax, word ptr [rsi + 0xc]
+001f485b  66334213                 xor      ax, word ptr [rdx + 0x13]
+001f485f  6633c1                   xor      ax, cx
+001f4862  6689460c                 mov      word ptr [rsi + 0xc], ax
+001f4866  0fb7c1                   movzx    eax, cx
+001f4869  66334215                 xor      ax, word ptr [rdx + 0x15]
+001f486d  6631460e                 xor      word ptr [rsi + 0xe], ax
+001f4871  0fb74217                 movzx    eax, word ptr [rdx + 0x17]
+001f4875  66334610                 xor      ax, word ptr [rsi + 0x10]
+001f4879  6633c1                   xor      ax, cx
+001f487c  66894610                 mov      word ptr [rsi + 0x10], ax
+001f4880  0fb7c1                   movzx    eax, cx
+001f4883  66334219                 xor      ax, word ptr [rdx + 0x19]
+001f4887  66314612                 xor      word ptr [rsi + 0x12], ax
+001f488b  66334a1b                 xor      cx, word ptr [rdx + 0x1b]
+001f488f  66314e14                 xor      word ptr [rsi + 0x14], cx
+001f4893  0fb74e1e                 movzx    ecx, word ptr [rsi + 0x1e]
+001f4897  0fb7c1                   movzx    eax, cx
+001f489a  66334616                 xor      ax, word ptr [rsi + 0x16]
+001f489e  6633420d                 xor      ax, word ptr [rdx + 0xd]
+001f48a2  66894616                 mov      word ptr [rsi + 0x16], ax
+001f48a6  0fb7c1                   movzx    eax, cx
+001f48a9  6633420f                 xor      ax, word ptr [rdx + 0xf]
+001f48ad  66314618                 xor      word ptr [rsi + 0x18], ax
+001f48b1  0fb7c1                   movzx    eax, cx
+001f48b4  6633461a                 xor      ax, word ptr [rsi + 0x1a]
+001f48b8  66334211                 xor      ax, word ptr [rdx + 0x11]
+001f48bc  6689461a                 mov      word ptr [rsi + 0x1a], ax
+001f48c0  0fb7461c                 movzx    eax, word ptr [rsi + 0x1c]
+001f48c4  66334213                 xor      ax, word ptr [rdx + 0x13]
+001f48c8  6633c1                   xor      ax, cx
+001f48cb  6689461c                 mov      word ptr [rsi + 0x1c], ax
+001f48cf  f30f7e4606               movq     xmm0, qword ptr [rsi + 6]
+001f48d4  660f61c0                 punpcklwd xmm0, xmm0
+001f48d8  660f72e010               psrad    xmm0, 0x10
+001f48dd  0f5bd0                   cvtdq2ps xmm2, xmm0
+001f48e0  0f5e15c9e6db01           divps    xmm2, xmmword ptr [rip + 0x1dbe6c9]    ; 1fb2fb0 (..rdata)
+001f48e7  0f59d2                   mulps    xmm2, xmm2
+001f48ea  0f28ca                   movaps   xmm1, xmm2
+001f48ed  0f12ca                   movhlps  xmm1, xmm2
+001f48f0  0f58ca                   addps    xmm1, xmm2
+001f48f3  0f57d2                   xorps    xmm2, xmm2
+001f48f6  0f28c1                   movaps   xmm0, xmm1
+001f48f9  0fc6c101                 shufps   xmm0, xmm1, 1
+001f48fd  f30f58c8                 addss    xmm1, xmm0
+001f4901  f30f10d1                 movss    xmm2, xmm1
+001f4905  0f57c9                   xorps    xmm1, xmm1
+001f4908  f30f51d2                 sqrtss   xmm2, xmm2
+001f490c  f30f5aca                 cvtss2sd xmm1, xmm2
+001f4910  660f2f0dc09cda01         comisd   xmm1, xmmword ptr [rip + 0x1da9cc0]    ; 1f9e5d8 (..rdata)
+001f4918  770e                     ja       0x1f4928
+001f491a  f20f1005a69cda01         movsd    xmm0, qword ptr [rip + 0x1da9ca6]    ; 1f9e5c8 (..rdata)
+001f4922  660f2fc1                 comisd   xmm0, xmm1
+001f4926  7670                     jbe      0x1f4998
+001f4928  807a0800                 cmp      byte ptr [rdx + 8], 0
+001f492c  746a                     je       0x1f4998
+001f492e  0fb74618                 movzx    eax, word ptr [rsi + 0x18]
+001f4932  488d0d37dadb01           lea      rcx, [rip + 0x1dbda37]    ; 1fb2370 'chip_id quat error:%d %f %d %d %d %d %d %d %d %d %d %d'
+001f4939  440fb74e06               movzx    r9d, word ptr [rsi + 6]
+001f493e  0fb612                   movzx    edx, byte ptr [rdx]
+001f4941  6689442460               mov      word ptr [rsp + 0x60], ax
+001f4946  0fb74616                 movzx    eax, word ptr [rsi + 0x16]
+001f494a  6689442458               mov      word ptr [rsp + 0x58], ax
+001f494f  0fb74614                 movzx    eax, word ptr [rsi + 0x14]
+001f4953  6689442450               mov      word ptr [rsp + 0x50], ax
+001f4958  0fb74612                 movzx    eax, word ptr [rsi + 0x12]
+001f495c  6689442448               mov      word ptr [rsp + 0x48], ax
+001f4961  0fb74610                 movzx    eax, word ptr [rsi + 0x10]
+001f4965  6689442440               mov      word ptr [rsp + 0x40], ax
+001f496a  0fb7460e                 movzx    eax, word ptr [rsi + 0xe]
+001f496e  6689442438               mov      word ptr [rsp + 0x38], ax
+001f4973  0fb7460c                 movzx    eax, word ptr [rsi + 0xc]
+001f4977  6689442430               mov      word ptr [rsp + 0x30], ax
+001f497c  0fb7460a                 movzx    eax, word ptr [rsi + 0xa]
+001f4980  6689442428               mov      word ptr [rsp + 0x28], ax
+001f4985  0fb74608                 movzx    eax, word ptr [rsi + 8]
+001f4989  6689442420               mov      word ptr [rsp + 0x20], ax
+001f498e  e8765be8ff               call     0x7a509
+001f4993  e971030000               jmp      0x1f4d09    ; func 1f4d09
+001f4998  440fb78aa4010000         movzx    r9d, word ptr [rdx + 0x1a4]
+001f49a0  33c0                     xor      eax, eax
+001f49a2  0f57c0                   xorps    xmm0, xmm0

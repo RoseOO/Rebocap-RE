@@ -1,0 +1,167 @@
+======================================================================
+MODULE manager.firmware_manager <module 'manager.firmware_manager' from 'C:\\PROGRA~2\\Rebocap\\manager\\firmware_manager.py'>
+  Event type=<class 'type'>
+  FirmwareManager type=<class 'Shiboken.ObjectType'>
+  MAX_BIN_VERSION type=<class 'int'> value=256
+  MIN_BIN_VERSION type=<class 'int'> value=4
+  MsgType type=<class 'enum.EnumMeta'>
+  QCoreApplication type=<class 'Shiboken.ObjectType'>
+  QObject type=<class 'Shiboken.ObjectType'>
+  Qt type=<class 'Shiboken.ObjectType'>
+  Signal type=<class 'PySide6.QtCore.MetaSignal'>
+  Slot type=<class 'type'>
+  __file__ type=<class 'str'> value='C:\\PROGRA~2\\Rebocap\\manager\\firmware_manager.py'
+  logger type=<class 'common.my_logger.MyLogger'>
+  os type=<class 'module'>
+  struct type=<class 'module'>
+  time type=<class 'module'>
+======================================================================
+MODULE manager.device_feature_updates <module 'manager.device_feature_updates' from 'C:\\PROGRA~2\\Rebocap\\manager\\device_feature_updates.py'>
+  DeviceFeatureUpdates type=<class 'Shiboken.ObjectType'>
+  QObject type=<class 'Shiboken.ObjectType'>
+  Signal type=<class 'PySide6.QtCore.MetaSignal'>
+  __file__ type=<class 'str'> value='C:\\PROGRA~2\\Rebocap\\manager\\device_feature_updates.py'
+  logger type=<class 'common.my_logger.MyLogger'>
+  setting type=<class 'common.config.Config'>
+======================================================================
+MODULE common.config <module 'common.config' from 'C:\\PROGRA~2\\Rebocap\\common\\config.py'>
+  BoolValidator type=<class 'type'>
+  CommonConfigItem type=<class 'Shiboken.ObjectType'>
+  Config type=<class 'Shiboken.ObjectType'>
+  ConfigItem type=<class 'Shiboken.ObjectType'>
+  DEFAULT_TAP_DOUBLE_CLICK_ACTIONS type=<class 'dict'> value={'pc_chest': 'reset_position', 'pc_waist': 'pose_cal', 'vr_chest': 'head_angle_cal', 'vr_waist': 'pose_cal'}
+  DEFAULT_TAP_DOUBLE_CLICK_DETECTION_ENABLED type=<class 'dict'> value={}
+  DEFAULT_TAP_DOUBLE_CLICK_ENABLED type=<class 'dict'> value={'pc_chest': False, 'pc_waist': False, 'vr_chest': False, 'vr_waist': False}
+  DEFAULT_TAP_DOUBLE_CLICK_PARAMETERS type=<class 'dict'> value={'global': {'sensitivity': 1.0, 'minimum_ms': 180.0, 'maximum_ms': 350.0, 'motion_filter': 1, 'impact_limit': 2.0}, 'trackers': {}}
+  DynamicSettingResult type=<class 'type'>
+  Enum type=<class 'enum.EnumMeta'>
+  MAX_BIN_VERSION type=<class 'int'> value=256
+  MIN_BIN_VERSION type=<class 'int'> value=4
+  MyException type=<class 'type'>
+  OptionsConfigItem type=<class 'Shiboken.ObjectType'>
+  OptionsValidator type=<class 'type'>
+  QCoreApplication type=<class 'Shiboken.ObjectType'>
+  QLocale type=<class 'Shiboken.ObjectType'>
+  RangeConfigItem type=<class 'Shiboken.ObjectType'>
+  RangeValidator type=<class 'type'>
+  ReboConfig type=<class 'Shiboken.ObjectType'>
+  SOFT_VERSION type=<class 'str'> value='Release_V02_Beta03'
+  SkeletonData type=<class 'type'>
+  _ForAutoTranslator type=<class 'type'>
+  __file__ type=<class 'str'> value='C:\\PROGRA~2\\Rebocap\\common\\config.py'
+  calculate_md5 type=<class 'compiled_function'> args=('data', 'md5_hash') argcount=1 defaults=None
+  doc_lang type=<class 'dict'> value={'en_US': 'en_US', 'zh_CN': 'zh_cn', 'zh_TW': 'zh_TW', 'ja_JP': 'ja_JP', 'es_ES': 'en_US', 'fr_FR': 'en_US', 'de_DE': 'en_US', 'ko_KR': 'en_US', 'ru_RU': 'en_US', 'pt_BR': 'en_US', 'it_IT': 'en_US', 'ar_SA': 'en_US', 'auto': 'en_US'}
+  dy_setting type=<class 'common.config.DynamicSettingResult'>
+  export_rebo_setting type=<class 'compiled_function'> args=('export_path', 'config_pickle_data', 'enc', 'res_data', 'f') argcount=1 defaults=None
+  hashlib type=<class 'module'>
+  isWin11 type=<class 'compiled_function'> args=() argcount=0 defaults=None
+  json type=<class 'module'>
+  load_rebo_setting type=<class 'compiled_function'> args=('path', 'config', 'cfg', 'file_size', 'f', 'data', 'enc', 'config_pickle_data', 'enc_check') argcount=2 defaults=(None, None)
+  os type=<class 'module'>
+  pickle type=<class 'module'>
+  setting type=<class 'common.config.Config'>
+  struct type=<class 'module'>
+  support_lang type=<class 'list'> value=['en_US', 'zh_CN', 'zh_TW', 'ja_JP', 'es_ES', 'fr_FR', 'de_DE', 'ko_KR', 'ru_RU', 'pt_BR', 'it_IT', 'ar_SA']
+  support_lang_names type=<class 'list'> value=['English', '简体中文', '繁體中文', '日本語', 'Español', 'Français', 'Deutsch', '한국어', 'Русский', 'Português', 'Italiano', 'العربية']
+  sys type=<class 'module'>
+  voice_lang type=<class 'dict'> value={'en_US': '.en', 'zh_CN': '', 'zh_TW': '', 'ja_JP': '.jp', 'es_ES': '.en', 'fr_FR': '.en', 'de_DE': '.en', 'ko_KR': '.en', 'ru_RU': '.en', 'pt_BR': '.en', 'it_IT': '.en', 'ar_SA': '.en', 'auto': '.en'}
+======================================================================
+MODULE common.firmware_text <module 'common.firmware_text' from 'C:\\PROGRA~2\\Rebocap\\common\\firmware_text.py'>
+  QCoreApplication type=<class 'Shiboken.ObjectType'>
+  QT_TRANSLATE_NOOP type=<class 'builtin_function_or_method'>
+  SOURCES type=<class 'dict'> value={'title': '当前固件版本', 'description': '这里只列出在线追踪器，接收器固件单独显示。', 'name': '名称', 'id': 'ID', 'version': '固件版本', 'status': '状态', 'management_title': '固件管理', 'tracker': '追踪器', 'receiver': '接收器', 'update_needed': '需要更新', 'current': '符合要求', 'unavailable': '暂不可用', 'connected': '已连接', 'disconnected': '未连接', 'no_trackers': '未检测到在线追踪器。', 'read_error': '无法读取追踪器固件版本。', 'calibration_warning': '校准未启动：追踪器中固件版本过低，需要更新。', 'outdated_warning': '检查到建议更新的固件版本', 'update_title': '更新固件', 'tracker_firmware': '追踪器可用版本', 'rece
+  __file__ type=<class 'str'> value='C:\\PROGRA~2\\Rebocap\\common\\firmware_text.py'
+  firmware_text type=<class 'compiled_function'> args=('key',) argcount=1 defaults=None
+======================================================================
+MODULE drive.ddm <module 'drive.ddm' from 'C:\\PROGRA~2\\Rebocap\\drive\\ddm.py'>
+  DDM type=<class 'type'>
+  ParamsNetCheck type=<class 'type'>
+  __file__ type=<class 'str'> value='C:\\PROGRA~2\\Rebocap\\drive\\ddm.py'
+  check_all_net type=<class 'compiled_function'> args=('a', 'res') argcount=0 defaults=None
+  hashlib type=<class 'module'>
+  ntpath type=<class 'module'>
+  os type=<class 'module'>
+  rebocap_py type=<class 'module'>
+  simplejson type=<class 'module'>
+  struct type=<class 'module'>
+  sys type=<class 'module'>
+  time type=<class 'module'>
+  zstd type=<class 'module'>
+======================================================================
+MODULE __main__ <module '__main__' from 'C:\\PROGRA~2\\Rebocap\\main.py'>
+  D type=<class 'type'>
+  InterfaceAuthorizationError type=<class 'type'>
+  MainWindow type=<class 'Shiboken.ObjectType'>
+  MySignals type=<class 'Shiboken.ObjectType'>
+  QApplication type=<class 'Shiboken.ObjectType'>
+  QFontDatabase type=<class 'Shiboken.ObjectType'>
+  QIcon type=<class 'Shiboken.ObjectType'>
+  QImage type=<class 'Shiboken.ObjectType'>
+  QMessageBox type=<class 'Shiboken.ObjectType'>
+  QPainter type=<class 'Shiboken.ObjectType'>
+  QPixmap type=<class 'Shiboken.ObjectType'>
+  QSplashScreen type=<class 'Shiboken.ObjectType'>
+  QTimer type=<class 'Shiboken.ObjectType'>
+  Qt type=<class 'Shiboken.ObjectType'>
+  ReadUtil type=<class 'type'>
+  UiManager type=<class 'Shiboken.ObjectType'>
+  UserTranslator type=<class 'Shiboken.ObjectType'>
+  __file__ type=<class 'str'> value='C:\\PROGRA~2\\Rebocap\\main.py'
+  app type=<class 'PySide6-postLoad.OurQApplication'>
+  app_status type=<class 'common.global_thread.AppStatus'>
+  args type=<class 'tuple'> value=(16, 1048576, 'firm_16', 'firm', 'C:\\Users\\Games\\AppData\\Local\\Temp\\opencode\\rebocap-fw\\out')
+  attr type=<class 'str'> value='co_code'
+  attrs type=<class 'list'> value=['Priority', '__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', 'auto_register_vr_driver', 'blockSignals', 'check_record_data', 'childEvent', 'children', 'connect', 'connectNotify', 'currentThread', 'customEvent', 'deleteL
+  authorize_interface type=<class 'compiled_function'> args=('rebocap_py', 'fingerprint', 'current_status', 'endpoint', 'status') argcount=0 defaults=None
+  buf type=<class '_io.StringIO'>
+  co type=<class 'NoneType'>
+  common_signal type=<class 'manager.qt_utils.MySignals'>
+  d type=<class 'drive.ddm.DDM'>
+  data type=<class 'bytes'> value=b'\x10\x00\x00\x00\x02\x00\x00\x00pr\x00\x00\xc0}\x00\x00\xfa%e\xfen&\xba\xcd3\xc3\xba\xe5\xaa\xde\xad9B\xc6\xdb^\xc1\xc0l\xf0n\xf6\xb5D\xbb\x07/\x87Wl\x16\xc0+\x82\xab(\xad\xa1\xf4\x04\xe6E(\xbb\xfe\x90\x8b\xee\xe6\xe9V\xb4\x1f\xa4\x8e\xb8\x94GC)\xc9NM\xbdW&\xd7\xf88~\xa0\x9f\x07\xb2\x01\x9e.9\x9a%\xe4\xdd\xcd\x83\x1b\xe4\xca\xe8\xf8TL|\x8f\x12\xaf\xfa[\xa5\x8by\xd8i\x82\xc7{%\xc3\xdb\x19\x84\x98\xb4\x98-8\x86\xdeX\x0e\xafeLw\xf3$m\xa3\x19k\x93\xf8\xf4\xd5\xb2r\xa8\x82+\xdc\xea-\x80\xb7n\xf5\x9
+  ddm type=<class 'module'>
+  dis type=<class 'module'>
+  dumpmod type=<class 'function'> args=('mn', 'mod', 'name', 'obj', 'co', 'info', 'e') argcount=1 defaults=None
+  ensure_desktop_integration type=<class 'compiled_function'> args=('QApplication', 'icon') argcount=0 defaults=None
+  extra type=<class 'str'> value=' callable'
+  f type=<class 'list'> value=['thread_update_ui', 'update_ui_exec']
+  font_id type=<class 'int'> value=0
+  gc type=<class 'module'>
+  hard_drive type=<class 'drive.pri_driver.ReadUtil'>
+  initialize_runtime type=<class 'compiled_function'> args=('app_root', 'exc') argcount=0 defaults=None
+  inspect type=<class 'module'>
+  io type=<class 'module'>
+  items type=<class 'list'> value=[('__name__', 'gc'), ('__doc__', 'This module provides access to the garbage collector for reference cycles.\n\nenable() -- Enable automatic garbage collection.\ndisable() -- Disable automatic garbage collection.\nisenabled() -- Returns true if automatic collection is enabled.\ncollect() -- Do a full collection right now.\nget_count() -- Return the current collection counts.\nget_stats() -- Return list of dictionaries containing per-generation stats.\nset_debug() -- Set debugging flags.\nget_deb
+  json type=<class 'module'>
+  main type=<class 'views.main_window.MainWindow'>
+  mn type=<class 'str'> value='__main__'
+  mod type=<class 'module'>
+  mods type=<class 'list'> value=['rebocap_py', 'rebocap_fb', 'rebocap_fb.CalibrationData', 'rebocap_fb.States', 'rebocap_fb.State', 'rebocap_fb.Vec3U8', 'rebocap_fb.Vec4U8', 'rebocap_fb.Vec16U8', 'rebocap_fb.Vec3F', 'rebocap_fb.Martix3F', 'rebocap_fb.QuaternionF', 'rebocap_fb.FrameData', 'rebocap_fb.SensorData', 'rebocap_fb.SlowUpdateMsg', 'rebocap_fb.EulerMsg', 'rebocap_worker', 'drive.ddm']
+  n type=<class 'str'> value='gc.debug_leak'
+  name type=<class 'str'> value='DEBUG_LEAK'
+  obj type=<class 'int'> value=38
+  objs type=<class 'list'> value=[]
+  os type=<class 'module'>
+  out type=<class '_io.TextIOWrapper'>
+  register_linux_cjk_font type=<class 'compiled_function'> args=('font_file',) argcount=0 defaults=None
+  resource type=<class 'module'>
+  seen type=<class 'set'> value={<class 'jaraco.context.ExceptionTrap'>, <class 'pathlib._WildcardSelector'>, <class 'collections.deque'>, <class 'encodings.utf_8.StreamWriter'>, <class 'packaging.specifiers.SpecifierSet'>, <class '_winapi.Overlapped'>, <class 'dis.Instruction'>, <class 'PySide6.QtXml.QDomNamedNodeMap'>, <class 'cffi.model.PointerType'>, <class 'PySide6.QtGui.QRhiShaderStage'>, <class 'collections.defaultdict'>, <class 'ctypes.wintypes.LP_RECT'>, <class 'PySide6.QtDataVisualization.Q3DSurface'>, <class 'drive.
+  seq type=<class 'str'> value='16'
+  splash type=<class 'PySide6.QtWidgets.QSplashScreen'>
+  splash_pix type=<class 'PySide6.QtGui.QPixmap'>
+  sys type=<class 'module'>
+  time type=<class 'module'>
+  traceback type=<class 'module'>
+  trans type=<class 'common.user_translator.UserTranslator'>
+  types type=<class 'module'>
+  ui_manager type=<class 'manager.ui_manager.UiManager'>
+  v type=<class 'bytes'> value=b''
+  w type=<class 'function'> args=('x',) argcount=1 defaults=None
+======================================================================
+MODULE views.common_ui.receiver_firmware_update_toast <module 'views.common_ui.receiver_firmware_update_toast' from 'C:\\PROGRA~2\\Rebocap\\views\\common_ui\\receiver_firmware_update_toast.py'>
+  QCoreApplication type=<class 'Shiboken.ObjectType'>
+  Qt type=<class 'Shiboken.ObjectType'>
+  ReceiverFirmwareUpdateToast type=<class 'Shiboken.ObjectType'>
+  Toast type=<class 'Shiboken.ObjectType'>
+  ToastPreset type=<class 'enum.EnumMeta'>
+  __file__ type=<class 'str'> value='C:\\PROGRA~2\\Rebocap\\views\\common_ui\\receiver_firmware_update_toast.py'
+  setting type=<class 'common.config.Config'>

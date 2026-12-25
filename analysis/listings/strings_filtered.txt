@@ -1,0 +1,31 @@
+==== firm_15.bin (0)
+
+==== firm_16.bin (1)
+@Crf
+==== firm_18.bin (7)
+/cygdrive/d/Jenkins/workspace/build-system-3/source-packages/gcc-7.4.0-riscv-bsp-v5_1_0-branch/libgcc/config/riscv
+/cygdrive/d/Jenkins/workspace/build-system-3/source-packages/gcc-7.4.0-riscv-bsp-v5_1_0-branch/libgcc/config/riscv/save-restore.S
+/cygdrive/d/Jenkins/workspace/build-system-3/build/build-nds32le-elf-mculib-v5f/build-final-gcc-7.4.0-riscv-bsp-v5_1_0-branch/riscv32-elf/mext-dsp/libgcc
+riscv
+G0rF
+remainderf
+$$$tl_platform_sdk_V3.9.0$$$
+==== firm_7.bin (0)
+
+==== host_firm_7.bin (0)
+
+==== host_firm_9.bin (14)
+/cygdrive/d/Jenkins/workspace/build-system-3/source-packages/gcc-7.4.0-riscv-bsp-v5_1_0-branch/libgcc/config/riscv
+/cygdrive/d/Jenkins/workspace/build-system-3/source-packages/gcc-7.4.0-riscv-bsp-v5_1_0-branch/libgcc/config/riscv/save-restore.S
+/cygdrive/d/Jenkins/workspace/build-system-3/build/build-nds32le-elf-mculib-v5f/build-final-gcc-7.4.0-riscv-bsp-v5_1_0-branch/riscv32-elf/mext-dsp/libgcc
+riscv
+WINUSB
+rebocap_rx_v1
+RebocapRX
+USB[%d]: h_conn=0x%02x mdev=0x%02x irq_sta=0x%02x ctrl=0x%02x ram=0x%02x cfg=%d
+ANA_0b(dp_pull)=0x%02x  ANA_7d(usb_pwr)=0x%02x  swire=0x%02x
+v: usb init done: %d
+host node:%d, otp_addr:%x
+v: rx len=%d
+tx: %d %d %d
+$$$tl_platform_sdk_V3.9.0$$$

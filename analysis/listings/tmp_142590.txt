@@ -1,0 +1,72 @@
+; func ['0x142590', '0x1426da']
+00142590  4883ec58                 sub      rsp, 0x58
+00142594  488b842480000000         mov      rax, qword ptr [rsp + 0x80]
+0014259c  0f57c9                   xorps    xmm1, xmm1
+0014259f  0f29742440               movaps   xmmword ptr [rsp + 0x40], xmm6
+001425a4  4c8bd1                   mov      r10, rcx
+001425a7  0f297c2430               movaps   xmmword ptr [rsp + 0x30], xmm7
+001425ac  440f29442420             movaps   xmmword ptr [rsp + 0x20], xmm8
+001425b2  f3440f1000               movss    xmm8, dword ptr [rax]
+001425b7  f3450f5c01               subss    xmm8, dword ptr [r9]
+001425bc  440f294c2410             movaps   xmmword ptr [rsp + 0x10], xmm9
+001425c2  440f291424               movaps   xmmword ptr [rsp], xmm10
+001425c7  410f2fc8                 comiss   xmm1, xmm8
+001425cb  f3440f1100               movss    dword ptr [rax], xmm8
+001425d0  f30f105804               movss    xmm3, dword ptr [rax + 4]
+001425d5  f3410f5c5904             subss    xmm3, dword ptr [r9 + 4]
+001425db  f30f115804               movss    dword ptr [rax + 4], xmm3
+001425e0  f30f104008               movss    xmm0, dword ptr [rax + 8]
+001425e5  f3410f5c4108             subss    xmm0, dword ptr [r9 + 8]
+001425eb  f30f114008               movss    dword ptr [rax + 8], xmm0
+001425f0  7611                     jbe      0x142603
+001425f2  f3450f104804             movss    xmm9, dword ptr [r8 + 4]
+001425f8  498bc8                   mov      rcx, r8
+001425fb  f3450f105008             movss    xmm10, dword ptr [r8 + 8]
+00142601  eb0f                     jmp      0x142612
+00142603  f3440f104a04             movss    xmm9, dword ptr [rdx + 4]
+00142609  488bca                   mov      rcx, rdx
+0014260c  f3440f105208             movss    xmm10, dword ptr [rdx + 8]
+00142612  0f2fcb                   comiss   xmm1, xmm3
+00142615  7614                     jbe      0x14262b
+00142617  f3410f10700c             movss    xmm6, dword ptr [r8 + 0xc]
+0014261d  f3410f105010             movss    xmm2, dword ptr [r8 + 0x10]
+00142623  f3410f107814             movss    xmm7, dword ptr [r8 + 0x14]
+00142629  eb0f                     jmp      0x14263a
+0014262b  f30f10720c               movss    xmm6, dword ptr [rdx + 0xc]
+00142630  f30f105210               movss    xmm2, dword ptr [rdx + 0x10]
+00142635  f30f107a14               movss    xmm7, dword ptr [rdx + 0x14]
+0014263a  0f2fc8                   comiss   xmm1, xmm0
+0014263d  7614                     jbe      0x142653
+0014263f  f3410f106018             movss    xmm4, dword ptr [r8 + 0x18]
+00142645  f3410f10481c             movss    xmm1, dword ptr [r8 + 0x1c]
+0014264b  f3410f106820             movss    xmm5, dword ptr [r8 + 0x20]
+00142651  eb0f                     jmp      0x142662
+00142653  f30f106218               movss    xmm4, dword ptr [rdx + 0x18]
+00142658  f30f104a1c               movss    xmm1, dword ptr [rdx + 0x1c]
+0014265d  f30f106a20               movss    xmm5, dword ptr [rdx + 0x20]
+00142662  f3440f5901               mulss    xmm8, dword ptr [rcx]
+00142667  f3410f59c2               mulss    xmm0, xmm10
+0014266c  440f281424               movaps   xmm10, xmmword ptr [rsp]
+00142671  f3410f59d9               mulss    xmm3, xmm9
+00142676  440f284c2410             movaps   xmm9, xmmword ptr [rsp + 0x10]
+0014267c  f30f58c3                 addss    xmm0, xmm3
+00142680  f3410f58c0               addss    xmm0, xmm8
+00142685  440f28442420             movaps   xmm8, xmmword ptr [rsp + 0x20]
+0014268b  f3410f1102               movss    dword ptr [r10], xmm0
+00142690  f30f595004               mulss    xmm2, dword ptr [rax + 4]
+00142695  f30f597808               mulss    xmm7, dword ptr [rax + 8]
+0014269a  f30f5930                 mulss    xmm6, dword ptr [rax]
+0014269e  f30f58d7                 addss    xmm2, xmm7
+001426a2  0f287c2430               movaps   xmm7, xmmword ptr [rsp + 0x30]
+001426a7  f30f58d6                 addss    xmm2, xmm6
+001426ab  0f28742440               movaps   xmm6, xmmword ptr [rsp + 0x40]
+001426b0  f3410f115204             movss    dword ptr [r10 + 4], xmm2
+001426b6  f30f594804               mulss    xmm1, dword ptr [rax + 4]
+001426bb  f30f596808               mulss    xmm5, dword ptr [rax + 8]
+001426c0  f30f5920                 mulss    xmm4, dword ptr [rax]
+001426c4  498bc2                   mov      rax, r10
+001426c7  f30f58cd                 addss    xmm1, xmm5
+001426cb  f30f58cc                 addss    xmm1, xmm4
+001426cf  f3410f114a08             movss    dword ptr [r10 + 8], xmm1
+001426d5  4883c458                 add      rsp, 0x58
+001426d9  c3                       ret      

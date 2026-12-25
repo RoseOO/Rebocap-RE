@@ -1,0 +1,244 @@
+opened \\?\usb#vid_248a&pid_8002#rebocaprx#{a5dcbf10-6530-11d2-901f-00c04fb951ed}
+pipes [('0x84', 2, 64), ('0x5', 2, 64)]
+start cmd -> ok
+t=  1.0s frames=759 last=36B
+t=  2.0s frames=1512 last=36B
+t=  3.0s frames=2262 last=36B
+t=  4.0s frames=3014 last=36B
+t=  5.0s frames=3766 last=36B
+t=  6.0s frames=4519 last=36B
+t=  7.0s frames=5271 last=36B
+t=  8.0s frames=6020 last=36B
+t=  9.0s frames=6772 last=36B
+t= 10.0s frames=7524 last=36B
+t= 11.0s frames=8276 last=36B
+t= 12.0s frames=9028 last=36B
+t= 13.0s frames=9781 last=36B
+t= 14.0s frames=10532 last=36B
+t= 15.0s frames=11284 last=36B
+t= 16.0s frames=12037 last=36B
+t= 17.0s frames=12790 last=36B
+t= 18.0s frames=13542 last=36B
+t= 19.0s frames=14295 last=36B
+t= 20.0s frames=15048 last=36B
+t= 21.0s frames=15800 last=36B
+t= 22.0s frames=16552 last=36B
+t= 23.0s frames=17304 last=36B
+t= 24.0s frames=18056 last=36B
+t= 25.0s frames=18807 last=36B
+t= 26.0s frames=19559 last=36B
+t= 27.0s frames=20311 last=36B
+t= 28.0s frames=21063 last=36B
+t= 29.0s frames=21815 last=36B
+t= 30.0s frames=22556 last=36B
+t= 31.0s frames=23309 last=36B
+t= 32.0s frames=24062 last=36B
+t= 33.0s frames=24813 last=36B
+t= 34.0s frames=25565 last=36B
+t= 35.0s frames=26318 last=36B
+t= 36.0s frames=27070 last=36B
+t= 37.0s frames=27823 last=36B
+t= 38.0s frames=28574 last=36B
+t= 39.0s frames=29326 last=36B
+t= 40.0s frames=30079 last=36B
+t= 41.0s frames=30832 last=36B
+t= 42.0s frames=31584 last=36B
+t= 43.0s frames=32336 last=36B
+t= 44.0s frames=33089 last=36B
+t= 45.0s frames=33841 last=36B
+t= 46.0s frames=34593 last=36B
+t= 47.0s frames=35345 last=36B
+t= 48.0s frames=36098 last=36B
+t= 49.0s frames=36851 last=36B
+t= 50.0s frames=37602 last=36B
+t= 51.0s frames=38353 last=36B
+t= 52.0s frames=39106 last=36B
+t= 53.0s frames=39858 last=36B
+t= 54.0s frames=40610 last=36B
+t= 55.0s frames=41363 last=36B
+t= 56.0s frames=42115 last=36B
+t= 57.0s frames=42867 last=36B
+t= 58.0s frames=43620 last=36B
+t= 59.0s frames=44372 last=36B
+t= 60.0s frames=45123 last=36B
+t= 61.0s frames=45875 last=36B
+t= 62.0s frames=46626 last=36B
+t= 63.0s frames=47378 last=36B
+t= 64.0s frames=48129 last=36B
+t= 65.0s frames=48880 last=36B
+t= 66.0s frames=49631 last=36B
+t= 67.0s frames=50382 last=36B
+t= 68.0s frames=51134 last=36B
+t= 69.0s frames=51886 last=36B
+t= 70.0s frames=52638 last=36B
+t= 71.0s frames=53383 last=36B
+t= 72.0s frames=54135 last=36B
+t= 73.0s frames=54886 last=36B
+t= 74.0s frames=55638 last=36B
+t= 75.0s frames=56390 last=36B
+t= 76.0s frames=57142 last=36B
+t= 77.0s frames=57893 last=36B
+t= 78.0s frames=58646 last=36B
+t= 79.0s frames=59399 last=36B
+t= 80.0s frames=60151 last=36B
+t= 81.0s frames=60903 last=36B
+t= 82.0s frames=61656 last=36B
+t= 83.0s frames=62408 last=36B
+t= 84.0s frames=63161 last=36B
+t= 85.0s frames=63913 last=36B
+t= 86.0s frames=64665 last=36B
+t= 87.0s frames=65417 last=36B
+t= 88.0s frames=66169 last=36B
+t= 89.0s frames=66921 last=36B
+t= 90.0s frames=67674 last=36B
+t= 91.0s frames=68426 last=36B
+t= 92.0s frames=69179 last=36B
+t= 93.0s frames=69930 last=36B
+t= 94.0s frames=70682 last=36B
+t= 95.0s frames=71434 last=36B
+t= 96.0s frames=72186 last=36B
+t= 97.0s frames=72939 last=36B
+t= 98.0s frames=73691 last=36B
+t= 99.0s frames=74443 last=36B
+t=100.0s frames=75196 last=36B
+t=101.0s frames=75948 last=36B
+t=102.0s frames=76700 last=36B
+t=103.0s frames=77451 last=36B
+t=104.0s frames=78203 last=36B
+t=105.0s frames=78955 last=36B
+t=106.0s frames=79707 last=36B
+t=107.0s frames=80458 last=36B
+t=108.0s frames=81210 last=36B
+t=109.0s frames=81962 last=36B
+t=110.0s frames=82715 last=36B
+t=111.0s frames=83467 last=36B
+t=112.0s frames=84219 last=36B
+t=113.0s frames=84971 last=36B
+t=114.1s frames=85724 last=36B
+t=115.1s frames=86477 last=36B
+t=116.1s frames=87229 last=36B
+t=117.1s frames=87981 last=36B
+t=118.1s frames=88734 last=36B
+t=119.1s frames=89487 last=36B
+t=120.1s frames=90239 last=36B
+t=121.1s frames=90990 last=36B
+t=122.1s frames=91741 last=36B
+t=123.1s frames=92493 last=36B
+t=124.1s frames=93246 last=36B
+t=125.1s frames=93998 last=36B
+t=126.1s frames=94751 last=36B
+t=127.1s frames=95504 last=36B
+t=128.1s frames=96256 last=36B
+t=129.1s frames=97009 last=36B
+t=130.1s frames=97761 last=36B
+t=131.1s frames=98512 last=36B
+t=132.1s frames=99264 last=36B
+t=133.1s frames=100016 last=36B
+t=134.1s frames=100768 last=36B
+t=135.1s frames=101520 last=36B
+t=136.1s frames=102273 last=36B
+t=137.1s frames=103025 last=36B
+t=138.1s frames=103776 last=36B
+t=139.1s frames=104528 last=36B
+t=140.1s frames=105280 last=36B
+t=141.1s frames=106032 last=36B
+t=142.1s frames=106784 last=36B
+t=143.1s frames=107536 last=36B
+t=144.1s frames=108287 last=36B
+t=145.1s frames=109039 last=36B
+t=146.1s frames=109790 last=36B
+t=147.1s frames=110542 last=36B
+t=148.1s frames=111294 last=36B
+t=149.1s frames=112045 last=36B
+t=150.1s frames=112797 last=36B
+t=151.1s frames=113548 last=36B
+t=152.1s frames=114300 last=36B
+t=153.1s frames=115052 last=36B
+t=154.1s frames=115804 last=36B
+t=155.1s frames=116556 last=36B
+t=156.1s frames=117308 last=36B
+t=157.1s frames=118058 last=36B
+t=158.1s frames=118809 last=36B
+t=159.1s frames=119561 last=36B
+t=160.1s frames=120312 last=36B
+t=161.1s frames=121063 last=36B
+t=162.1s frames=121813 last=36B
+t=163.1s frames=122566 last=36B
+t=164.1s frames=123318 last=36B
+t=165.1s frames=124070 last=36B
+t=166.1s frames=124819 last=36B
+t=167.1s frames=125570 last=36B
+t=168.1s frames=126323 last=36B
+t=169.1s frames=127075 last=36B
+t=170.1s frames=127823 last=36B
+t=171.1s frames=128574 last=36B
+t=172.1s frames=129326 last=36B
+t=173.1s frames=130077 last=36B
+t=174.1s frames=130828 last=36B
+t=175.1s frames=131577 last=36B
+t=176.1s frames=132329 last=36B
+t=177.1s frames=133081 last=36B
+t=178.1s frames=133833 last=36B
+t=179.1s frames=134582 last=36B
+t=180.1s frames=135333 last=36B
+t=181.1s frames=135970 last=36B
+t=182.1s frames=136002 last=36B
+t=183.1s frames=136034 last=36B
+t=184.1s frames=136066 last=36B
+t=185.1s frames=136098 last=36B
+t=186.1s frames=136130 last=36B
+t=187.1s frames=136162 last=36B
+t=188.1s frames=136194 last=36B
+t=189.1s frames=136226 last=36B
+t=190.1s frames=136258 last=36B
+t=191.1s frames=136290 last=36B
+t=192.1s frames=136322 last=36B
+t=193.1s frames=136354 last=36B
+t=194.1s frames=136386 last=36B
+t=195.1s frames=136418 last=36B
+t=196.1s frames=136450 last=36B
+t=197.1s frames=136482 last=36B
+t=198.1s frames=136514 last=36B
+t=199.1s frames=136546 last=36B
+t=200.1s frames=136578 last=36B
+t=201.1s frames=136610 last=36B
+t=202.1s frames=136642 last=36B
+t=203.1s frames=136674 last=36B
+t=204.1s frames=136706 last=36B
+t=205.1s frames=136738 last=36B
+t=206.1s frames=136770 last=36B
+t=207.1s frames=136802 last=36B
+t=208.1s frames=136834 last=36B
+t=209.1s frames=136866 last=36B
+t=210.1s frames=136898 last=36B
+t=211.1s frames=136930 last=36B
+t=212.1s frames=136962 last=36B
+t=213.1s frames=136994 last=36B
+t=214.1s frames=137026 last=36B
+t=215.1s frames=137058 last=36B
+t=216.1s frames=137090 last=36B
+t=217.1s frames=137122 last=36B
+t=218.1s frames=137154 last=36B
+t=219.1s frames=137186 last=36B
+t=220.1s frames=137218 last=36B
+t=221.1s frames=137250 last=36B
+t=222.1s frames=137282 last=36B
+t=223.1s frames=137314 last=36B
+t=224.1s frames=137346 last=36B
+t=225.1s frames=137378 last=36B
+t=226.1s frames=137410 last=36B
+t=227.1s frames=137442 last=36B
+t=228.1s frames=137474 last=36B
+t=229.1s frames=137506 last=36B
+t=230.1s frames=137538 last=36B
+t=231.1s frames=137570 last=36B
+t=232.1s frames=137602 last=36B
+t=233.1s frames=137634 last=36B
+t=234.1s frames=137666 last=36B
+t=235.1s frames=137698 last=36B
+t=236.1s frames=137730 last=36B
+t=237.1s frames=137762 last=36B
+t=238.1s frames=137794 last=36B
+t=239.1s frames=137826 last=36B
+captured 137856 packets in 240.0s
+wrote analysis\dongle_capture_wiggle.bin

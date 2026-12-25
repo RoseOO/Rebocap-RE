@@ -1,0 +1,92 @@
+SIGNATURES
+-- __init__ repr=<compiled_function DDM.__init__ at 0x000001E37603A9A0>
+   __code__=<code object __init__ at 0x000001E375FE5190, file "C:\PROGRA~2\Rebocap\drive\ddm.py", line 64>
+   __text_signature__ ERR AttributeError("'compiled_function' object has no attribute '__text_signature__'")
+   __defaults__=None
+   __kwdefaults__=None
+   __annotations__={}
+   CALL0 TypeError: __init__() missing 6 required positional arguments: 'self', 'origin_sec', 'split_size', 'origin_filename', 'output_file_prefix', and 'output_dir'
+-- encode_file_split repr=<compiled_function DDM.encode_file_split at 0x000001E37603AA90>
+   __code__=<code object encode_file_split at 0x000001E375FE5870, file "C:\PROGRA~2\Rebocap\drive\ddm.py", line 72>
+   __text_signature__ ERR AttributeError("'compiled_function' object has no attribute '__text_signature__'")
+   __defaults__=None
+   __kwdefaults__=None
+   __annotations__={}
+   CALL0 TypeError: encode_file_split() missing 3 required positional arguments: 'self', 'data', and 'seq_file_name'
+-- decode_file_split repr=<compiled_function DDM.decode_file_split at 0x000001E37603AB80>
+   __code__=<code object decode_file_split at 0x000001E375FE55B0, file "C:\PROGRA~2\Rebocap\drive\ddm.py", line 85>
+   __text_signature__ ERR AttributeError("'compiled_function' object has no attribute '__text_signature__'")
+   __defaults__=None
+   __kwdefaults__=None
+   __annotations__={}
+   CALL0 TypeError: decode_file_split() missing 3 required positional arguments: 'self', 'data', and 'seq_file_name'
+-- get_seq_filenames repr=<compiled_function DDM.get_seq_filenames at 0x000001E37603AC70>
+   __code__=<code object get_seq_filenames at 0x000001E375FE5B30, file "C:\PROGRA~2\Rebocap\drive\ddm.py", line 98>
+   __text_signature__ ERR AttributeError("'compiled_function' object has no attribute '__text_signature__'")
+   __defaults__=None
+   __kwdefaults__=None
+   __annotations__={}
+   CALL0 TypeError: get_seq_filenames() missing 1 required positional argument: 'self'
+-- get_splits_by_seqname repr=<compiled_function DDM.get_splits_by_seqname at 0x000001E37603AD60>
+   __code__=<code object get_splits_by_seqname at 0x000001E375FE5D40, file "C:\PROGRA~2\Rebocap\drive\ddm.py", line 108>
+   __text_signature__ ERR AttributeError("'compiled_function' object has no attribute '__text_signature__'")
+   __defaults__=None
+   __kwdefaults__=None
+   __annotations__={}
+   CALL0 TypeError: get_splits_by_seqname() missing 3 required positional arguments: 'self', 'seq_file_names', and 'data_len'
+-- encode_file repr=<compiled_function DDM.encode_file at 0x000001E37603AE50>
+   __code__=<code object encode_file at 0x000001E375FE57C0, file "C:\PROGRA~2\Rebocap\drive\ddm.py", line 119>
+   __text_signature__ ERR AttributeError("'compiled_function' object has no attribute '__text_signature__'")
+   __defaults__=(None,)
+   __kwdefaults__=None
+   __annotations__={}
+   CALL0 TypeError: encode_file() missing 1 required positional argument: 'self'
+-- encode_file_to_one repr=<compiled_function DDM.encode_file_to_one at 0x000001E37603C040>
+   __code__=<code object encode_file_to_one at 0x000001E375FE5920, file "C:\PROGRA~2\Rebocap\drive\ddm.py", line 138>
+   __text_signature__ ERR AttributeError("'compiled_function' object has no attribute '__text_signature__'")
+   __defaults__=(None,)
+   __kwdefaults__=None
+   __annotations__={}
+   CALL0 TypeError: encode_file_to_one() missing 2 required positional arguments: 'self' and 'bin_version'
+-- decode_file_from_bytes repr=<bound method DDM.decode_file_from_bytes of <class 'drive.ddm.DDM'>>
+   __code__=<code object decode_file_from_bytes at 0x000001E375FE5500, file "C:\PROGRA~2\Rebocap\drive\ddm.py", line 162>
+   __text_signature__ ERR AttributeError("'compiled_function' object has no attribute '__text_signature__'")
+   __defaults__=None
+   __kwdefaults__=None
+   __annotations__={'raw_bytes': <class 'bytes'>}
+   CALL0 TypeError: decode_file_from_bytes() missing 1 required positional argument: 'raw_bytes'
+-- decode_file_tobytes repr=<compiled_function DDM.decode_file_tobytes at 0x000001E37603C220>
+   __code__=<code object decode_file_tobytes at 0x000001E375FE5660, file "C:\PROGRA~2\Rebocap\drive\ddm.py", line 201>
+   __text_signature__ ERR AttributeError("'compiled_function' object has no attribute '__text_signature__'")
+   __defaults__=None
+   __kwdefaults__=None
+   __annotations__={}
+   CALL0 TypeError: decode_file_tobytes() missing 1 required positional argument: 'self'
+-- get_sec repr=<compiled_function DDM.get_sec at 0x000001E37603C310>
+   __code__=<code object get_sec at 0x000001E375FE5A80, file "C:\PROGRA~2\Rebocap\drive\ddm.py", line 212>
+   __text_signature__ ERR AttributeError("'compiled_function' object has no attribute '__text_signature__'")
+   __defaults__=None
+   __kwdefaults__=None
+   __annotations__={}
+-- get_se repr=<bound method DDM.get_se of <class 'drive.ddm.DDM'>>
+   __code__=<code object get_se at 0x000001E375FE59D0, file "C:\PROGRA~2\Rebocap\drive\ddm.py", line 217>
+   __text_signature__ ERR AttributeError("'compiled_function' object has no attribute '__text_signature__'")
+   __defaults__=None
+   __kwdefaults__=None
+   __annotations__={}
+-- encode_bytes_v0 repr=<bound method DDM.encode_bytes_v0 of <class 'drive.ddm.DDM'>>
+   __code__=<code object encode_bytes_v0 at 0x000001E375FE5710, file "C:\PROGRA~2\Rebocap\drive\ddm.py", line 222>
+   __text_signature__ ERR AttributeError("'compiled_function' object has no attribute '__text_signature__'")
+   __defaults__=None
+   __kwdefaults__=None
+   __annotations__={}
+   CALL0 TypeError: encode_bytes_v0() missing 1 required positional argument: 'data'
+-- decode_bytes_v0 repr=<bound method DDM.decode_bytes_v0 of <class 'drive.ddm.DDM'>>
+   __code__=<code object decode_bytes_v0 at 0x000001E375FE5450, file "C:\PROGRA~2\Rebocap\drive\ddm.py", line 227>
+   __text_signature__ ERR AttributeError("'compiled_function' object has no attribute '__text_signature__'")
+   __defaults__=None
+   __kwdefaults__=None
+   __annotations__={}
+   CALL0 TypeError: decode_bytes_v0() missing 1 required positional argument: 'data'
+INSTANCES
+count 0

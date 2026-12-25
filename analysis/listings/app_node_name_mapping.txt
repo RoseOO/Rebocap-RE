@@ -1,0 +1,169 @@
+FM instance: <manager.firmware_manager.FirmwareManager(0x1adc346e560) at 0x000001ADBA0A8240>
+node_name(0) = 'Waist'
+node_name(1) = 'Left Upper Leg'
+node_name(2) = 'Right Upper Leg'
+node_name(3) = 'Left Lower Leg'
+node_name(4) = 'Right Lower Leg'
+node_name(5) = 'Left Foot'
+node_name(6) = 'Right Foot'
+node_name(7) = 'Chest'
+node_name(8) = 'Head'
+node_name(9) = 'Left Upper Arm'
+node_name(10) = 'Right Upper Arm'
+node_name(11) = 'Left Lower Arm'
+node_name(12) = 'Right Lower Arm'
+node_name(13) = 'Left Hand'
+node_name(14) = 'Right Hand'
+node_name(15) ERR IndexError: list index out of range
+node_name(16) ERR IndexError: list index out of range
+node_name(17) ERR IndexError: list index out of range
+node_name(18) ERR IndexError: list index out of range
+node_name(19) ERR IndexError: list index out of range
+node_name(20) ERR IndexError: list index out of range
+node_name(21) ERR IndexError: list index out of range
+node_name(22) ERR IndexError: list index out of range
+node_name(23) ERR IndexError: list index out of range
+node_name(24) ERR IndexError: list index out of range
+============================================================
+views.hardware_panel vars:
+  CalibrateInfoFrame = class <class 'views.hardware_panel.CalibrateInfoFrame'>
+  CustomEllipseItem = class <class 'views.hardware_panel.CustomEllipseItem'>
+  HardwareDetailInfoPanel = class <class 'views.hardware_panel.HardwareDetailInfoPanel'>
+  HardwarePanel = class <class 'views.hardware_panel.HardwarePanel'>
+  IS_LINUX = False
+  IS_WINDOWS = True
+  InfoFrame = class <class 'views.hardware_panel.InfoFrame'>
+  MyListItemWidget = class <class 'views.hardware_panel.MyListItemWidget'>
+  QAudioOutput = class <class 'PySide6.QtMultimedia.QAudioOutput'>
+  QBorderFrame = class <class 'views.common_ui.self_widget_ui.QBorderFrame'>
+  QBrush = class <class 'PySide6.QtGui.QBrush'>
+  QColor = class <class 'PySide6.QtGui.QColor'>
+  QCoreApplication = class <class 'PySide6.QtCore.QCoreApplication'>
+  QCursor = class <class 'PySide6.QtGui.QCursor'>
+  QEvent = class <class 'PySide6.QtCore.QEvent'>
+  QFont = class <class 'PySide6.QtGui.QFont'>
+  QFontMetrics = class <class 'PySide6.QtGui.QFontMetrics'>
+  QFrame = class <class 'PySide6.QtWidgets.QFrame'>
+  QGraphicsBlurEffect = class <class 'PySide6.QtWidgets.QGraphicsBlurEffect'>
+  QGraphicsDropShadowEffect = class <class 'PySide6.QtWidgets.QGraphicsDropShadowEffect'>
+  QGraphicsEllipseItem = class <class 'PySide6.QtWidgets.QGraphicsEllipseItem'>
+  QGraphicsScene = class <class 'PySide6.QtWidgets.QGraphicsScene'>
+  QGraphicsView = class <class 'PySide6.QtWidgets.QGraphicsView'>
+  QHBoxLayout = class <class 'PySide6.QtWidgets.QHBoxLayout'>
+  QIODeviceBase = class <class 'PySide6.QtCore.QIODeviceBase'>
+  QImage = class <class 'PySide6.QtGui.QImage'>
+  QLabel = class <class 'PySide6.QtWidgets.QLabel'>
+  QListWidget = class <class 'PySide6.QtWidgets.QListWidget'>
+  QListWidgetItem = class <class 'PySide6.QtWidgets.QListWidgetItem'>
+  QMdiArea = class <class 'PySide6.QtWidgets.QMdiArea'>
+  QMdiSubWindow = class <class 'PySide6.QtWidgets.QMdiSubWindow'>
+  QMediaPlayer = class <class 'PySide6.QtMultimedia.QMediaPlayer'>
+  QPainter = class <class 'PySide6.QtGui.QPainter'>
+  QPalette = class <class 'PySide6.QtGui.QPalette'>
+  QPen = class <class 'PySide6.QtGui.QPen'>
+  QPixmap = class <class 'PySide6.QtGui.QPixmap'>
+  QPointF = class <class 'PySide6.QtCore.QPointF'>
+  QProcess = class <class 'PySide6.QtCore.QProcess'>
+  QProcessEnvironment = class <class 'PySide6.QtCore.QProcessEnvironment'>
+  QPushButton = class <class 'PySide6.QtWidgets.QPushButton'>
+  QSize = class <class 'PySide6.QtCore.QSize'>
+  QSizePolicy = class <class 'PySide6.QtWidgets.QSizePolicy'>
+  QStyle = class <class 'PySide6.QtWidgets.QStyle'>
+  QTextBrowser = class <class 'PySide6.QtWidgets.QTextBrowser'>
+  QTextEdit = class <class 'PySide6.QtWidgets.QTextEdit'>
+  QThread = class <class 'PySide6.QtCore.QThread'>
+  QTimer = class <class 'PySide6.QtCore.QTimer'>
+  QUrl = class <class 'PySide6.QtCore.QUrl'>
+  QVBoxLayout = class <class 'PySide6.QtWidgets.QVBoxLayout'>
+  QVideoWidget = class <class 'PySide6.QtMultimediaWidgets.QVideoWidget'>
+  QWidget = class <class 'PySide6.QtWidgets.QWidget'>
+  Qt = class <class 'PySide6.QtCore.Qt'>
+  Signal = class <class 'PySide6.QtCore.Signal'>
+  SkeletonView = class <class 'views.hardware_panel.SkeletonView'>
+  Slot = class <class 'PySide6.QtCore.Slot'>
+  ThirdPartyView = class <class 'views.hardware_panel.ThirdPartyView'>
+  Ui_MainFrame = class <class 'views.ui.main_frame.Ui_MainFrame'>
+  UserTranslator = class <class 'common.user_translator.UserTranslator'>
+  ViewPanel = class <class 'views.hardware_panel.ViewPanel'>
+============================================================
+HardwarePanel attrs:
+  _pyside6_workaround__update_value = <compiled_function HardwarePanel._update_value at 0x000001ADB40864F0>
+  _pyside6_workaround_on_list_item_click = <compiled_function HardwarePanel.on_list_item_click at 0x000001ADB40867C0>
+  accessibleName = <method 'accessibleName' of 'PySide6.QtWidgets.QWidget' objects>
+  backgroundRole = <method 'backgroundRole' of 'PySide6.QtWidgets.QWidget' objects>
+  createWinId = <method 'createWinId' of 'PySide6.QtWidgets.QWidget' objects>
+  dynamicPropertyNames = <method 'dynamicPropertyNames' of 'PySide6.QtCore.QObject' objects>
+  effectiveWinId = <method 'effectiveWinId' of 'PySide6.QtWidgets.QWidget' objects>
+  focusWidget = <method 'focusWidget' of 'PySide6.QtWidgets.QWidget' objects>
+  foregroundRole = <method 'foregroundRole' of 'PySide6.QtWidgets.QWidget' objects>
+  get_node_name = <compiled_function HardwarePanel.get_node_name at 0x000001ADB40865E0>
+  graphicsProxyWidget = <method 'graphicsProxyWidget' of 'PySide6.QtWidgets.QWidget' objects>
+  hasHeightForWidth = <method 'hasHeightForWidth' of 'PySide6.QtWidgets.QWidget' objects>
+  heightForWidth = <method 'heightForWidth' of 'PySide6.QtWidgets.QWidget' objects>
+  hide = <method 'hide' of 'PySide6.QtWidgets.QWidget' objects>
+  hideEvent = <method 'hideEvent' of 'PySide6.QtWidgets.QWidget' objects>
+  internalWinId = <method 'internalWinId' of 'PySide6.QtWidgets.QWidget' objects>
+  isHidden = <method 'isHidden' of 'PySide6.QtWidgets.QWidget' objects>
+  isWidgetType = <method 'isWidgetType' of 'PySide6.QtCore.QObject' objects>
+  mapFrom = <method 'mapFrom' of 'PySide6.QtWidgets.QWidget' objects>
+  mapFromGlobal = <method 'mapFromGlobal' of 'PySide6.QtWidgets.QWidget' objects>
+  mapFromParent = <method 'mapFromParent' of 'PySide6.QtWidgets.QWidget' objects>
+  mapTo = <method 'mapTo' of 'PySide6.QtWidgets.QWidget' objects>
+  mapToGlobal = <method 'mapToGlobal' of 'PySide6.QtWidgets.QWidget' objects>
+  mapToParent = <method 'mapToParent' of 'PySide6.QtWidgets.QWidget' objects>
+  maximumWidth = <method 'maximumWidth' of 'PySide6.QtWidgets.QWidget' objects>
+  minimumWidth = <method 'minimumWidth' of 'PySide6.QtWidgets.QWidget' objects>
+  nativeParentWidget = <method 'nativeParentWidget' of 'PySide6.QtWidgets.QWidget' objects>
+  objectName = <method 'objectName' of 'PySide6.QtCore.QObject' objects>
+  objectNameChanged = <PySide6.QtCore.Signal object at 0x000001ADAF879C10>
+  overrideWindowFlags = <method 'overrideWindowFlags' of 'PySide6.QtWidgets.QWidget' objects>
+  overrideWindowState = <method 'overrideWindowState' of 'PySide6.QtWidgets.QWidget' objects>
+  parentWidget = <method 'parentWidget' of 'PySide6.QtWidgets.QWidget' objects>
+  register_change_show_id = <compiled_function HardwarePanel.register_change_show_id at 0x000001ADB4086310>
+  setAccessibleName = <method 'setAccessibleName' of 'PySide6.QtWidgets.QWidget' objects>
+  setBackgroundRole = <method 'setBackgroundRole' of 'PySide6.QtWidgets.QWidget' objects>
+  setFixedWidth = <method 'setFixedWidth' of 'PySide6.QtWidgets.QWidget' objects>
+  setForegroundRole = <method 'setForegroundRole' of 'PySide6.QtWidgets.QWidget' objects>
+  setHidden = <method 'setHidden' of 'PySide6.QtWidgets.QWidget' objects>
+  setMaximumWidth = <method 'setMaximumWidth' of 'PySide6.QtWidgets.QWidget' objects>
+  setMinimumWidth = <method 'setMinimumWidth' of 'PySide6.QtWidgets.QWidget' objects>
+  setObjectName = <method 'setObjectName' of 'PySide6.QtCore.QObject' objects>
+  setWindowRole = <method 'setWindowRole' of 'PySide6.QtWidgets.QWidget' objects>
+  topLevelWidget = <method 'topLevelWidget' of 'PySide6.QtWidgets.QWidget' objects>
+  width = <method 'width' of 'PySide6.QtWidgets.QWidget' objects>
+  widthMM = <method 'widthMM' of 'PySide6.QtGui.QPaintDevice' objects>
+  winId = <method 'winId' of 'PySide6.QtWidgets.QWidget' objects>
+  windowRole = <method 'windowRole' of 'PySide6.QtWidgets.QWidget' objects>
+get_node_name code args=('self', 'i')
+H.get_node_name(0) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(1) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(2) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(3) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(4) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(5) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(6) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(7) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(8) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(9) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(10) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(11) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(12) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(13) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(14) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(15) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(16) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(17) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(18) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(19) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(20) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(21) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(22) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(23) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+H.get_node_name(24) ERR AttributeError: 'FirmwareManager' object has no attribute 'node_names'
+============================================================
+candidate mappings in sys.modules:
+DICT common.tap_actions.DEFAULT_TAP_DOUBLE_CLICK_ACTIONS = {'pc_chest': 'reset_position', 'pc_waist': 'pose_cal', 'vr_chest': 'head_angle_cal', 'vr_waist': 'pose_cal'}
+DICT common.tap_actions.INITIAL_TAP_MACRO_SOURCES = {'pc_chest': 'chest', 'pc_waist': 'waist', 'vr_chest': 'chest', 'vr_waist': 'waist'}
+DICT common.config.DEFAULT_TAP_DOUBLE_CLICK_ACTIONS = {'pc_chest': 'reset_position', 'pc_waist': 'pose_cal', 'vr_chest': 'head_angle_cal', 'vr_waist': 'pose_cal'}
+DICT manager.tap_action_manager.DEFAULT_TAP_DOUBLE_CLICK_ACTIONS = {'pc_chest': 'reset_position', 'pc_waist': 'pose_cal', 'vr_chest': 'head_angle_cal', 'vr_waist': 'pose_cal'}
+DICT manager.tap_action_manager.INITIAL_TAP_MACRO_SOURCES = {'pc_chest': 'chest', 'pc_waist': 'waist', 'vr_chest': 'chest', 'vr_waist': 'waist'}

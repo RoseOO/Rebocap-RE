@@ -1,0 +1,3 @@
+MSG {'type': 'error', 'description': "Error: unable to find module 'winusb.dll'", 'stack': "Error: unable to find module 'winusb.dll'\n    at value (/frida/runtime/core.js:324:24)\n    at <eval> (/script1.js:2:39)", 'fileName': '/frida/runtime/core.js', 'lineNumber': 324, 'columnNumber': 24}
+spawned and resumed pid 31832
+wrote analysis\usb_writes_spawn.json
