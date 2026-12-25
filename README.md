@@ -146,6 +146,7 @@ docs/                         reverse-engineering reports and protocol notes
   calibration_protocol.md     captured calibration/AHRS/anti-mag/RGB/orientation frames
 decomp_calib_frames.md      tracker 0x0a/0x1a/0x2a/0x3a/0x4a calibration frames decoded (offsets, 3x3 matrices, mag_scale)
 decomp_orientation_reset.md 0x07/body[11]=0x24/0x25 orientation reset: firmware, app caller, live behaviour, recommended values
+decomp_activate_token.md     0x20 activate (22-byte credential handshake, cannot revive halted tracker) vs 0x27 dongle host-presence heartbeat
   hashes.txt                  firmware and image hashes
   HARDWARE_AND_FIRMWARE.md    MCU/IMU/magnetometer/radio hardware notes, FCC links, offsets and open hardware checklist
 firmware/
