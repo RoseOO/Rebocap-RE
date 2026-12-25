@@ -34,6 +34,17 @@ ONLINE_SECONDS = 3.0
 WAKE_INTERVAL = 1.5
 MIN_WRITE_GAP = 0.03
 
+# Default Rebocap body-part position for each node ID (same mapping as SlimeVR).
+NODE_POSITIONS = (
+    "Waist", "Left Upper Leg", "Right Upper Leg", "Left Lower Leg", "Right Lower Leg",
+    "Left Foot", "Right Foot", "Chest", "Head", "Left Upper Arm", "Right Upper Arm",
+    "Left Lower Arm", "Right Lower Arm", "Left Hand", "Right Hand",
+)
+
+
+def position_name(node: int) -> str:
+    return NODE_POSITIONS[node] if 0 <= node < len(NODE_POSITIONS) else "Unknown"
+
 
 # ----------------------------------------------------------------- protocol --
 def wrap(body: bytes) -> bytes:
@@ -389,7 +400,7 @@ def plan_and_restore(session: TrackerSession, log) -> bool:
             if holder is not None and holder != chip:
                 continue
             old = cur[chip]
-            log(f"Restoring {chip[:8]}... {old} -> {target}")
+            log(f"Restoring {chip[:8]}... {old} ({position_name(old)}) -> {target} ({position_name(target)})")
             if session.remap(chip, old, target):
                 cur[chip] = target
                 changed = True
@@ -414,8 +425,8 @@ def plan_and_restore(session: TrackerSession, log) -> bool:
                 failed.add(chip)
                 ok_all = False
                 unresolvable = True
-                log(f"Cannot restore {chip[:8]}... to node {target}: held by {holder[:8]}... "
-                    f"({'offline' if holder not in online else 'unmovable'})")
+                log(f"Cannot restore {chip[:8]}... to node {target} ({position_name(target)}): "
+                    f"held by {holder[:8]}... ({'offline' if holder not in online else 'unmovable'})")
                 break
             if victim is None:
                 victim = chip
@@ -429,7 +440,7 @@ def plan_and_restore(session: TrackerSession, log) -> bool:
             ok_all = False
             break
         old = cur[victim]
-        log(f"Temporary move {victim[:8]}... {old} -> {free} (breaks ID swap)")
+        log(f"Temporary move {victim[:8]}... {old} ({position_name(old)}) -> {free} ({position_name(free)}) (breaks ID swap)")
         if session.remap(victim, old, free):
             cur[victim] = free
             changed = True
@@ -457,8 +468,8 @@ class IdManagerApp:
         self._log_lines: list[str] = []
 
         root.title("Rebocap Tracker ID Manager")
-        root.geometry("960x640")
-        root.minsize(820, 560)
+        root.geometry("1100x660")
+        root.minsize(980, 580)
 
         top = ttk.Frame(root, padding=(10, 8))
         top.pack(fill="x")
@@ -469,12 +480,13 @@ class IdManagerApp:
 
         mid = ttk.Frame(root, padding=(10, 0))
         mid.pack(fill="both", expand=True)
-        cols = ("node", "chip", "default", "fw", "rssi", "age", "state")
+        cols = ("node", "position", "chip", "default", "fw", "rssi", "age", "state")
         self.tree = ttk.Treeview(mid, columns=cols, show="headings", selectmode="browse", height=12)
         heads = [
-            ("node", "Node ID", 70), ("chip", "Chip ID", 260), ("default", "Default ID", 80),
+            ("node", "Node ID", 70), ("position", "Position (by ID)", 130),
+            ("chip", "Chip ID", 260), ("default", "Default ID", 135),
             ("fw", "Firmware", 70), ("rssi", "RSSI (dBm)", 90), ("age", "Last seen", 90),
-            ("state", "State", 210),
+            ("state", "State", 190),
         ]
         for key, text, width in heads:
             self.tree.heading(key, text=text)
@@ -492,8 +504,10 @@ class IdManagerApp:
         ttk.Label(ctl, textvariable=self.sel_var).grid(row=0, column=0, columnspan=8, sticky="w", pady=(0, 6))
         ttk.Label(ctl, text="New node ID (0-14):").grid(row=1, column=0, sticky="w")
         self.new_id_var = tk.StringVar(value="0")
-        self.spin = ttk.Spinbox(ctl, from_=0, to=14, width=5, textvariable=self.new_id_var, state="readonly")
+        self.spin = ttk.Spinbox(ctl, from_=0, to=14, width=5, textvariable=self.new_id_var, state="readonly",
+                                command=self._update_target_position)
         self.spin.grid(row=1, column=1, padx=(4, 10))
+        self.new_id_var.trace_add("write", lambda *_: self._update_target_position())
         self.btn_change = ttk.Button(ctl, text="Change node ID", command=self._arm_change, state="disabled")
         self.btn_change.grid(row=1, column=2, padx=4)
         self.btn_confirm = ttk.Button(ctl, text="Confirm change", command=self._confirm_change, state="disabled")
@@ -506,8 +520,10 @@ class IdManagerApp:
         self.btn_set_current.grid(row=1, column=6, padx=4)
         self.btn_restore = ttk.Button(ctl, text="Restore default IDs", command=self._restore_defaults)
         self.btn_restore.grid(row=1, column=7, padx=(12, 4))
+        self.target_pos_var = tk.StringVar(value="")
+        ttk.Label(ctl, textvariable=self.target_pos_var, foreground="#1a4a8a").grid(row=2, column=0, columnspan=2, sticky="w", pady=(6, 0))
         self.note_var = tk.StringVar(value="")
-        ttk.Label(ctl, textvariable=self.note_var, foreground="#a04000").grid(row=2, column=0, columnspan=8, sticky="w", pady=(6, 0))
+        ttk.Label(ctl, textvariable=self.note_var, foreground="#a04000").grid(row=2, column=2, columnspan=6, sticky="w", pady=(6, 0))
         ttk.Label(ctl, text=f"State file: {state_path}", foreground="#666666").grid(
             row=3, column=0, columnspan=8, sticky="w", pady=(4, 0))
 
@@ -555,10 +571,13 @@ class IdManagerApp:
                 state_txt = "Online / streaming" if r["online"] else "Offline / remembered"
                 if r["online"] and r["age"] is not None and r["age"] > 1.0:
                     state_txt = f"Online (last {r['age']:.1f}s)"
+                node_now = r["node"]
+                def_now = r["default_id"]
                 vals = (
-                    (f"{r['node']}" if r["node"] >= 0 else "--"),
+                    (f"{node_now}" if node_now >= 0 else "--"),
+                    (position_name(node_now) if node_now >= 0 else "--"),
                     chip,
-                    (f"{r['default_id']}" if r["default_id"] >= 0 else "--"),
+                    (f"{def_now} ({position_name(def_now)})" if def_now >= 0 else "--"),
                     (f"v{r['firmware']}" if r["firmware"] else "--"),
                     (f"{r['rssi']}" if r["rssi"] is not None else "--"),
                     age_txt,
@@ -595,12 +614,20 @@ class IdManagerApp:
             b.configure(state="normal" if confirm_ok else "disabled")
         self.btn_restore.configure(state="normal" if not self.busy and self.session.connected else "disabled")
         if row:
-            age = row["age"]
-            sel = (f"Node {row['node']}  |  chip {row['chip']}  |  default ID {row['default_id']}  |  "
+            sel = (f"Node {row['node']} ({position_name(row['node'])})  |  chip {row['chip']}  |  "
+                   f"default ID {row['default_id']} ({position_name(row['default_id'])})  |  "
                    f"{'online' if row['online'] else 'offline'}")
             self.sel_var.set(sel)
         else:
             self.sel_var.set("Select a tracker above")
+        self._update_target_position()
+
+    def _update_target_position(self) -> None:
+        try:
+            n = int(self.new_id_var.get())
+            self.target_pos_var.set(f"Target ID {n} = {position_name(n)}")
+        except Exception:
+            self.target_pos_var.set("")
 
     # -- selection / actions --
     def _on_select(self, _event=None) -> None:
@@ -638,7 +665,10 @@ class IdManagerApp:
                 self.note_var.set(f"Node {n} is remembered for another tracker ({other['chip'][:8]}...); choose another ID")
                 return
         self.pending_change = (row["chip"], old, n)
-        self.note_var.set(f"Confirm: change {row['chip'][:8]}... from node {old} to node {n}? Written permanently to the tracker.")
+        self.note_var.set(
+            f"Confirm: change {row['chip'][:8]}... from {old} ({position_name(old)}) "
+            f"to {n} ({position_name(n)})? Written permanently to the tracker."
+        )
         self._update_buttons()
 
     def _cancel_change(self) -> None:
@@ -658,8 +688,8 @@ class IdManagerApp:
     def _do_remap(self, chip: str, old: int, new: int) -> None:
         ok = self.session.remap(chip, old, new)
         self._ui_after(lambda: self.note_var.set(
-            f"Changed {chip[:8]}... node {old} -> {new}" if ok else
-            f"Failed to change {chip[:8]}... node {old} -> {new}; see log"
+            f"Changed {chip[:8]}... {old} ({position_name(old)}) -> {new} ({position_name(new)})" if ok else
+            f"Failed to change {chip[:8]}... {old} ({position_name(old)}) -> {new} ({position_name(new)}); see log"
         ))
 
     def _set_default_from_spin(self) -> None:
@@ -677,8 +707,8 @@ class IdManagerApp:
             self.note_var.set(f"Another remembered tracker already has default ID {n}")
             return
         self.session.set_default(row["chip"], n)
-        self.log(f"Default ID for {row['chip'][:8]}... set to {n}")
-        self.note_var.set(f"Default ID for {row['chip'][:8]}... set to {n}")
+        self.log(f"Default ID for {row['chip'][:8]}... set to {n} ({position_name(n)})")
+        self.note_var.set(f"Default ID for {row['chip'][:8]}... set to {n} ({position_name(n)})")
 
     def _set_default_current(self) -> None:
         row = self._selected_row()
@@ -688,8 +718,8 @@ class IdManagerApp:
             self.note_var.set(f"Another remembered tracker already has default ID {row['node']}")
             return
         self.session.set_default(row["chip"], row["node"])
-        self.log(f"Default ID for {row['chip'][:8]}... set to current node {row['node']}")
-        self.note_var.set(f"Default ID for {row['chip'][:8]}... set to {row['node']}")
+        self.log(f"Default ID for {row['chip'][:8]}... set to current node {row['node']} ({position_name(row['node'])})")
+        self.note_var.set(f"Default ID for {row['chip'][:8]}... set to {row['node']} ({position_name(row['node'])})")
 
     def _restore_defaults(self) -> None:
         if self.busy:
@@ -741,7 +771,8 @@ def probe(state_path: str, seconds: float) -> int:
         print("No trackers seen. Is the dongle connected and WinUSB-bound?")
         return 1
     for r in rows:
-        print(f"node {r['node']:>2}  chip {r['chip']}  default {r['default_id']:>2}  "
+        print(f"node {r['node']:>2} ({position_name(r['node'])})  chip {r['chip']}  "
+              f"default {r['default_id']:>2} ({position_name(r['default_id'])})  "
               f"fw {r['firmware'] or '?'}  rssi {r['rssi']}  online={r['online']}")
     return 0
 

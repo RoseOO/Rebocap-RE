@@ -176,8 +176,10 @@ Requirements: Python 3.10+ (capture/bridge tools), `capstone`, `frida`, `numpy` 
 viewing connected trackers and remapping node IDs without SlimeVR or the Rebocap app.
 Close SlimeVR and the Rebocap app first (only one program can own the dongle).
 
-- Shows each tracker's **node ID, 16-byte chip ID, firmware, RSSI and online state**
-  (trackers are recognised by chip ID, even if their node ID changed).
+- Shows each tracker's **node ID + body-part position** (e.g. `7 = Chest`, `0 = Waist`),
+  16-byte chip ID, remembered default ID + position, firmware, RSSI and online state
+  (trackers are recognised by chip ID, even if their node ID changed). The target
+  position for the selected new node ID is shown live next to the remap controls.
 - **Remembers chip IDs automatically**: the first node ID at which a chip is seen is
   stored as its **default ID** in `%APPDATA%\RebocapIDManager\state.json`.
 - **Change node ID**: select a tracker, choose 0-14 and apply (non-blocking inline
