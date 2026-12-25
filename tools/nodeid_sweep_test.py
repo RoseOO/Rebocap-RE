@@ -36,37 +36,61 @@ def wrap(body: bytes) -> bytes:
     return b"\xea\xea" + body + b"\xaf\xaf"
 
 
+def crc16_ccitt_false(data: bytes) -> int:
+    crc = 0xFFFF
+    for byte in data:
+        crc ^= byte << 8
+        for _ in range(8):
+            crc = ((crc << 1) ^ 0x1021) & 0xFFFF if (crc & 0x8000) else (crc << 1) & 0xFFFF
+    return crc
+
+
+def tail_variant(chip: bytes, variant: str) -> bytes:
+    chip = bytes(chip)
+    if variant == "chip":
+        return chip
+    if variant == "rev":
+        return chip[::-1]
+    if variant == "wordswap":
+        return b"".join(chip[i:i + 4][::-1] for i in range(0, 16, 4))
+    if variant == "wordrev":
+        return b"".join(reversed([chip[i:i + 4] for i in range(0, 16, 4)]))
+    if variant == "addconst":
+        import struct
+        words = struct.unpack("<4I", chip)
+        consts = (0x3AE2C671, 0x3AE2CA59, 0x3AE2CE41, 0x3AE2D229)
+        return struct.pack("<4I", *[(w + c) & 0xFFFFFFFF for w, c in zip(words, consts)])
+    if variant == "zeros":
+        return bytes(16)
+    if variant == "ones":
+        return bytes([0xFF] * 16)
+    raise ValueError(variant)
+
+
 def nodeid_body(old: int, new: int, chip: bytes, x: int, msg: int, variant: str = "chip",
-                tail_field: int = 11, tail_byte: int = 0xEF, crc: int | None = None) -> bytes:
+                mode: str = "ef", body2: int = 0xC8, msg_highbit: bool = True) -> bytes:
     b = bytearray(32)
     b[0] = 0x23
     b[1] = 0
-    b[2] = 0xC8
+    b[2] = body2 & 0xFF
     b[3] = old & 0xFF
-    mid = 0x8000 | (msg & 0x7FFF)
+    mid = ((0x8000 if msg_highbit else 0) | (msg & 0x7FFF))
     b[4] = mid & 0xFF
     b[5] = (mid >> 8) & 0xFF
     b[9] = x & 0xFF
     b[10] = 0xAE
-    b[11] = tail_byte & 0xFF
+    b[11] = 0xED if mode == "ed" else 0xEF
     b[12] = 0
     b[13] = 0
-    if crc is not None:
+    b[14] = new & 0xFF
+    b[16:32] = tail_variant(chip, variant)
+    if mode == "ed":
+        # CRC-16/CCITT-FALSE over body[0], body[2..5], body[10..11], body[14], body[16..31]
+        covered = bytes([b[0]]) + bytes(b[2:6]) + bytes(b[10:12]) + bytes(b[14:15]) + bytes(b[16:32])
+        crc = crc16_ccitt_false(covered)
         b[12] = crc & 0xFF
         b[13] = (crc >> 8) & 0xFF
-    b[14] = new & 0xFF
     b[15] = (0x23 + sum(b[2:15])) & 0xFF
-    if variant == "chip":
-        tail = bytes(chip)
-    elif variant == "rev":
-        tail = bytes(chip)[::-1]
-    elif variant == "zeros":
-        tail = bytes(16)
-    elif variant == "ones":
-        tail = bytes([0xFF] * 16)
-    else:
-        raise ValueError(variant)
-    b[16:32] = tail
     return bytes(b)
 
 
@@ -109,11 +133,11 @@ def poll(d: RebocapDongle, stream: bytearray, chip_by_node: dict[int, bytes], li
 
 def sweep(d: RebocapDongle, stream: bytearray, chip_by_node: dict[int, bytes], old: int, new: int,
           chip: bytes, variant: str, spacing: float, msg_start: int, max_x: int = 256,
-          tail_field: int = 11, tail_byte: int = 0xEF, verbose: bool = True) -> tuple[bool, int]:
+          mode: str = "ef", body2: int = 0xC8, msg_highbit: bool = True, verbose: bool = True) -> tuple[bool, int]:
     msg = msg_start
     for x in range(max_x):
-        body = nodeid_body(old, new, chip, x, msg, variant, tail_field, tail_byte)
-        msg += 1
+        body = nodeid_body(old, new, chip, x, msg, variant, mode, body2, msg_highbit)
+        msg = (msg + 1) & 0x7FFF or 1
         if d.write(wrap(body)) is None:
             print(f"  write failed at x={x}")
             break
@@ -132,14 +156,18 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--old", type=int, required=True)
     ap.add_argument("--new", type=int, required=True)
-    ap.add_argument("--variant", choices=["chip", "rev", "zeros", "ones"], default="chip")
-    ap.add_argument("--spacing", type=float, default=0.025)
+    ap.add_argument("--variant", choices=["chip", "rev", "wordswap", "wordrev", "addconst", "zeros", "ones"], default="chip")
+    ap.add_argument("--mode", choices=["ef", "ed"], default="ef")
+    ap.add_argument("--body2", type=lambda s: int(s, 0), default=0xC8)
+    ap.add_argument("--no-msg-highbit", action="store_true")
+    ap.add_argument("--spacing", type=float, default=0.03)
     ap.add_argument("--no-revert", action="store_true")
     ap.add_argument("--print-frame", action="store_true", help="print one frame hex and exit (no dongle needed)")
     args = ap.parse_args()
+    msg_highbit = not args.no_msg_highbit
     if args.print_frame:
         chip = bytes(range(16))
-        body = nodeid_body(args.old, args.new, chip, 0, 1, args.variant)
+        body = nodeid_body(args.old, args.new, chip, 0, 1, args.variant, args.mode, args.body2, msg_highbit)
         print(wrap(body).hex())
         return 0
 
@@ -154,7 +182,8 @@ def main() -> int:
             return 1
         chip = chip_by_node[args.old]
         print(f"node {args.old} chip id: {chip.hex()}  (nodes seen: {sorted(chip_by_node)})")
-        ok, x = sweep(d, stream, chip_by_node, args.old, args.new, chip, args.variant, args.spacing, 0x100)
+        ok, x = sweep(d, stream, chip_by_node, args.old, args.new, chip, args.variant, args.spacing,
+                      msg_start=0x100, max_x=256, mode=args.mode, body2=args.body2, msg_highbit=msg_highbit)
         if not ok:
             print("sweep finished without confirmation; nodes now:", sorted(chip_by_node))
             return 2
@@ -163,7 +192,8 @@ def main() -> int:
         print("chip id now at node", args.new)
         if not args.no_revert:
             print(f"reverting {args.new} -> {args.old} ...")
-            ok2, x2 = sweep(d, stream, chip_by_node, args.new, args.old, chip, args.variant, args.spacing, 0x101)
+            ok2, x2 = sweep(d, stream, chip_by_node, args.new, args.old, chip, args.variant, args.spacing,
+                            msg_start=0x101, max_x=256, mode=args.mode, body2=args.body2, msg_highbit=msg_highbit)
             if not ok2:
                 print("REVERT FAILED - tracker still at", args.new)
                 return 3

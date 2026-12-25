@@ -162,6 +162,30 @@ Captured from `ReadUtil.send_update_mag_reject(value, target_nodes)` (value must
   (≈0.01 g at rest). TapDetection logs `[TapDetection] Tap n/m on <tracker>` and
   `[TapDetection] m taps completed on <tracker>, triggering action`.
 
+## Tracker power / wake / RF power (captured 2026-12-25)
+
+- **Shutdown**: `MsgSyncShutDown` pkg_type 7, cmd 0 → `body[0]=0x07`, `body[3]=node`,
+  `body[4..5]=msg id LE` (plain, no 0x8000), `body[11]=0x00`, `body[12]=shutdown_sec` (0),
+  rest zero. `ReadUtil.send_shutdown([nodes])` uses `restart=False, shutdown_sec=0`
+  (and target `0xFF` for `None`). Live test on node 3: frames stopped immediately.
+  A fully shut-down tracker needs a physical power cycle in our test (restart,
+  heartbeat and zero-payload `0x20` did not revive it within a few seconds).
+- **Restart**: same frame with `body[11]=0x23` (`ReadUtil.send_restart([nodes])`).
+- **Host heartbeat / wake_up**: pkg 7 cmd 2 → `body[0]=0x27`, broadcast target
+  `0xC8`, `body[11]=0`, `body[12]=180` (0xB4). This is what the app sends
+  periodically and as `send_host_shutdown`; it keeps paired trackers streaming.
+- **Activate node**: `0x20` (`body[0]=0x20`, `body[2]=0xC8`, `body[3]=node`,
+  `body[4..5]=msg|0x8000`, `body[10..29]=20-byte payload`, `body[30..31]=0`).
+  App startup sends random-looking 20-byte payloads per node; per early notes a
+  zero payload wakes an ordinary sleeping tracker. Captured payloads:
+  node 4: `fe202426282a7472f2f39d62dd2e00000000565c5f62`,
+  node 7: `b4d4dadee3e704ad1d83152ca2a100000000262d3338`.
+- **RF power**: `MsgSyncRFPower` pkg_type 1, cmd 9 → `body[0]=0x91`,
+  `body[4..5]=msg|0x8000`, `body[23]=wire value`. `ReadUtil.send_update_rf_power(show)`
+  accepted `show` in −2..18 in a live probe and sends `wire = 28 − show`
+  (0→28, 1→27, 10→18, 18→10; assertions for ≥19). App config stores
+  `rf_power_level` = wire value, default 18 (= show 10).
+
 ## Remaining parity gaps
 
 - Accel/gyro **transformation-matrix** calibration (`UiManager.calibrate_gyro_async`):

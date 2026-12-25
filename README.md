@@ -80,7 +80,16 @@ See [`docs/calibration_protocol.md`](docs/calibration_protocol.md) for every cap
 - Real RF node ID is byte `+8` of a 16-byte persistent record (magic `0x0EA3B8AC`) in tracker flash; the dongle mirrors its own host-node id.
 - Command `0x23` (`RX_SYNC_CHANGE_FREQ_ADDR_NODE_ID`) requires target == current ID, `body[10]=0xAE`, `body[11]=0xEF` (or 0xED with CRC16), `body[15]=(0x23+sum(body[2..14]))&0xFF`, a CHECK-2 table sum (satisfiable by sweeping free byte `body[9]`), and `body[16..31]` matching the node's 16-byte **chip ID** (the same value broadcast in `0x09/0x19` frames).
 - Tracker-addressed host frames (`body[3] < 0xC8`) are forwarded verbatim to RF by the dongle's generic path. The dongle's `0x23` handler is a **local-only one-shot host-node config command** for `body[3]` in `0xC8..0xFE` (sets the dongle's own record+8 and does not forward).
-- See [`docs/decomp_nodeid_report.md`](docs/decomp_nodeid_report.md), [`docs/decomp_nodeid_auth_report.md`](docs/decomp_nodeid_auth_report.md) and [`docs/decomp_nodeid_auth_debug.md`](docs/decomp_nodeid_auth_debug.md). A live CHECK-2 sweep on fw v19 (signed `0x23` frames with `body[3]=old_id`, `body[16..31]=chip_id`, sweeping `body[9]` 0..255) did **not** change the tracker in testing, both with an earlier host-node prep sequence and with direct signed frames only (node 7 stayed node 7). The verify callee at `0x20005960` is outside the decrypted image, so plain chip-ID equality vs a keyed transform is still unproven.
+- See [`docs/decomp_nodeid_report.md`](docs/decomp_nodeid_report.md), [`docs/decomp_nodeid_auth_report.md`](docs/decomp_nodeid_auth_report.md) and [`docs/decomp_nodeid_auth_debug.md`](docs/decomp_nodeid_auth_debug.md). A live CHECK-2 sweep on fw v19 (signed `0x23` frames with `body[3]=old_id`, `body[16..31]=chip_id`, sweeping `body[9]` 0..255) did **not** change the tracker in testing, both with an earlier host-node prep sequence and with direct signed frames only (node 7 stayed node 7). The `0xED` CRC16 variant, reversed/word-swapped/add-const tails, zero/ones tails, and slower spacing also failed. The verify callee at `0x20005960` is outside the decrypted image, so plain chip-ID equality vs a keyed transform (or another required tail value) is still unproven.
+
+### Power / sleep / RF power
+
+- **Shutdown**: `MsgSyncShutDown` pkg7 cmd0 (`body[0]=0x07`, target node, `body[11]=0x00`). Tracker halts (no RF handler runs) → needs a physical power cycle. Live test on node 3 confirmed immediate stop; wake/restart/zero-payload activate did not revive it.
+- **Restart**: same frame with `body[11]=0x23` (app's `send_restart`); **orientation reset**: `body[11]=0x24/0x25` with acc_norm at `body[24..27]` and mag_norm at `body[28..31]`. `body[12]` is not read by the tracker.
+- **Heartbeat**: pkg7 cmd2 (`body[0]=0x27`, target `0xC8`) host-alive timeout (180 s in app).
+- **Activate**: `0x20` with a 20-byte payload — the tracker runs a handshake state machine using the 16-byte key buffer, so zero payload is not a valid activation token.
+- **RF power**: `0x91` with `body[23]=wire` stored unvalidated in RAM; app UI `level = 28 − wire` (default wire 18 ↔ level 10).
+- **RGB echo**: `0x41` RGB is stored and reported back in `0x09/0x19` `body[0x1b..0x1d]` — useful as a per-node delivery probe.
 
 ## Repository layout
 
@@ -95,6 +104,9 @@ docs/                         reverse-engineering reports and protocol notes
   decomp_nodeid_report.md     node-ID change command and firmware handler
   decomp_nodeid_auth_report.md node-ID auth: key is the chip ID; dongle two-step; sweep plan
   decomp_nodeid_auth_debug.md post-mortem of failed live sweep: dongle 0x23 is local-only; direct forwarding path
+  decomp_nodeid_next.md       0xED CRC16 formula, tail variants tried, verify callee analysis
+  decomp_nodeid_hostnode.md   proof dongle host-node id does not affect tracker forwarding
+  decomp_power_controls.md    0x07/0x27 (shutdown/restart/orientation), 0x20 activate, 0x91 RF power, RGB echo
   calibration_protocol.md     captured calibration/AHRS/anti-mag/RGB/orientation frames
   hashes.txt                  firmware and image hashes
 firmware/
