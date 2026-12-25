@@ -120,6 +120,7 @@ Requirements: Python 3.10+ (capture/bridge tools), `capstone`, `frida`, `numpy` 
 - `analysis/verify_whiten.py analysis/captures/dongle_capture_fw10.bin` — verifies un-whitening + norm check.
 - `tools/bruteforce_decrypt.py` — decrypts original tracker/dongle firmware images.
 - `tools/rebocap_slimevr_bridge.py` — early standalone UDP bridge (historical reference; the native SlimeVR fork supersedes it).
+- `tools/nodeid_sweep_test.py` — standalone `0x23` node-ID CHECK-2 sweep experiment (opens the dongle directly; variants `chip`/`rev`/`zeros`; auto-reverts on success).
 - `analysis/native_re.py`, `analysis/q.py`, `analysis/rv_xref.py` — PE / RISC-V xref and disassembly helpers.
 
 ## Related project
