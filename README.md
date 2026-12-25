@@ -86,7 +86,7 @@ The Rebocap app computes calibration host-side and writes it to the tracker:
 
 - **Gyro/acc**: stationary raw gyro/acc histories (`get_hist`), stability checks, `send_gyro_offsets` (cmd 2), `send_gyro_trans` (cmd 7), `send_acc_offsets` (cmd 1), `send_acc_trans` (cmd 6).
 - **Magnetometer**: fit ellipsoid (hard/soft iron) over raw mag samples while rotating; `send_mag_offsets(offsets, mag_scale)` (cmd 3) and `send_mag_trans` (cmd 8). Native applies `mag = trans * (raw − offset) * 0.0015`, `mag_norm = |mag| * mag_scale`.
-- **Orientation reset**: `MsgSyncOrientation` (pkg 7 cmd 0) with measured `(acc_norm, mag_norm)`.
+- **Orientation reset**: `MsgSyncOrientation` (pkg 7 cmd 0, `body[11]=0x24/0x25` which are identical) with positive scale factors `(acc_norm=1.0, mag_norm≈1/|mag|)`; re-seeds full orientation from current acc+mag (RAM-only, not persisted, never halt/restart). See [`docs/decomp_orientation_reset.md`](docs/decomp_orientation_reset.md).
 - **Anti-magnetic / AHRS**: `send_update_mag_reject` re-sends cmd 3 with current mag calibration and `body[28]=41−value`; AHRS merge modes 0..4 via cmd 5 and legacy selector via cmd 10.
 
 See [`docs/calibration_protocol.md`](docs/calibration_protocol.md) for every captured frame and the SlimeVR-side implementation notes.
@@ -145,6 +145,7 @@ docs/                         reverse-engineering reports and protocol notes
   decomp_flash_access.md      OTA/flash handlers: no flash readout; OTA writer only app slots; no route to 0x8F000
   calibration_protocol.md     captured calibration/AHRS/anti-mag/RGB/orientation frames
 decomp_calib_frames.md      tracker 0x0a/0x1a/0x2a/0x3a/0x4a calibration frames decoded (offsets, 3x3 matrices, mag_scale)
+decomp_orientation_reset.md 0x07/body[11]=0x24/0x25 orientation reset: firmware, app caller, live behaviour, recommended values
   hashes.txt                  firmware and image hashes
   HARDWARE_AND_FIRMWARE.md    MCU/IMU/magnetometer/radio hardware notes, FCC links, offsets and open hardware checklist
 firmware/
