@@ -4,7 +4,23 @@ Protocol, firmware and app reverse-engineering notes, tools, captures and decryp
 
 The goal of this work is native support for Rebocap trackers in [SlimeVR](https://github.com/SlimeVR/SlimeVR-Server) without the Rebocap app or a UDP bridge.
 
-> **Native SlimeVR fork:** [RoseOO/SlimeVR-Server](https://github.com/RoseOO/SlimeVR-Server) — adds native Rebocap support in SlimeVR Server (orientation, magnetometer, battery, RSSI, RGB LEDs, calibration, tap gestures, identify/calibration UI).
+> **Native SlimeVR fork:** [RoseOO/SlimeVR-Server](https://github.com/RoseOO/SlimeVR-Server) - adds native Rebocap support in SlimeVR Server (orientation, magnetometer, battery, RSSI, RGB LEDs, calibration, tap gestures, identify/calibration UI, power/RF/AHRS controls and node-ID change).
+
+## Targeted firmware
+
+The protocol work, captures and the native SlimeVR implementation target:
+
+| Device | Target firmware | Image / notes |
+|---|---|---|
+| **Tracker** | **v19** | `decrypted/firm_19.bin` (66,985 bytes). All live tests (streaming, calibration, power/RF controls, LED, node-ID change) were done on fw v19. The frame format is the same family as v7-v18, but anything newer than v19 is untested. |
+| **Dongle / receiver** | **v10** | `decrypted/host_firm_10.bin` (23,233 bytes), USB `VID_248A:PID_8002` (WinUSB). The native reader targets the v10 USB frame set (`0x09` status/chip-ID + XOR-whitened `0x18` IMU stream). Dongle v9 captures are also covered by the notes; older/newer dongle firmware is not guaranteed. |
+
+**Firmware updates are NOT done by SlimeVR or by the tools here.** To update the Rebocap dongle
+or tracker firmware you must use the official **Rebocap beta app** (the beta channel,
+e.g. `Release_V02_Beta03.4.1`, which carries the newer receiver/tracker firmware
+updates; the stable app may not offer them). After updating, check the versions first:
+a tracker newer than v19 or a dongle newer than v10 may change frames or the node-ID
+command and require fresh reverse engineering. Do not assume forward compatibility.
 
 ## Key findings
 
@@ -59,7 +75,7 @@ All commands use the same 36-byte envelope; `body[0] = pkg_type | (cmd << 4)` (p
 | 0x41 | RGB (same as cmd 4) | confirmed working |
 | 0x27 | wake_up | payload `00 00 b4 00`; sent periodically to keep trackers awake |
 | 0x20 | activate_node | (no payload / app sends per-node RF config) |
-| 0x23 | node ID change | authenticated; see below |
+| 0x23 | node ID change | normal variant + CRC-16 (unauthenticated, verified live); see below |
 
 - **CRC16** (merge-mode cmd 5 only): CRC-16/CCITT-FALSE (poly 0x1021, init 0xFFFF) over body bytes `[0, 2, 3, 4, 5, 10..29]`, stored LE at body[30..31].
 - `0x0E/0x1F`-style frames (nibble `F`) are forwarded by the native core to Python (`usb_callback`), not required for live tracking.
