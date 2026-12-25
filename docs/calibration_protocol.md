@@ -249,3 +249,19 @@ and reports the result via `GET/POST /rebocap/nodeid`. Verified via the API:
 - Anti-magnetic strength currently only works after our own mag calibration has stored
   the node's offsets/scale; parsing the tracker's calibration frames (0x1a/0x2a/0x3a/0x4a)
   would allow it from startup.
+
+## RF communication channel (verified vectors + app frame)
+
+The Rebocap app supports two RF channel vectors (`MsgSyncFreqNodeId`, cmd=1, pkg=3 -> type `0x13`):
+
+| channel | freq vector | receiver class-D RF vector |
+|---|---|---|
+| Default channel | `[0, 40, 80, 0]` | `00 28 50 00` |
+| Channel 1 | `[27, 30, 76, 27]` | `1b 1e 4c 1b` |
+
+Captured app encodings (plain msg id, no work bit):
+
+- dongle-local (`ReadUtil.update_host_freq`): `13 00 c8 c8 <msg_lo> <msg_hi> 00 00 00 00 <f0 f1 f2 f3> 0f <chk> 60 00 ...`, where `body[3]=0xC8`, `body[14]=0x0F`, `body[16]=0x60` (freq_offset=96, target_rssi=None), `body[15]=(0x13+sum(body[2..14]))&0xFF`.
+- trackers (`ReadUtil.update_freq`): identical frame but `body[3]=0xFF` (RF broadcast to all trackers); example channel 1, msg id 6: `1300c8ff0600000000001b1e4c1b0f8f60000000000000000000000000000000`.
+
+Switch procedure: send the tracker broadcast first while the dongle is still on the old channel, then the dongle-local update, so both sides move together. If no tracker is connected only the dongle changes (mismatch); switch back or use Default channel. SlimeVR implements this as `GET/POST /rebocap/channel` plus Home-panel buttons; readback comes from class-D `rfVector`.
