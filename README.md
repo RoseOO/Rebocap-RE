@@ -46,7 +46,7 @@ Without this step, quaternion components appear to randomly flip sign during mot
 - `body[14..19]` = accelerometer X, Y, Z (int16 LE, ~4096 LSB/g, ±8 g).
 - `body[20..25]` = magnetometer X, Y, Z (int16 LE, native scale ×0.0015 G per LSB).
 - `0x09/0x19` status: `body[4..6]` = raw gyro int8; `body[7]` = flags (bit0, merge-mode bits1..3, bit4 battery-voltage normalise, ...); `body[8]` = RSSI (`signed int8 - 110` dBm); `body[9..10]` = battery voltage sample (u16 LE, mV; native applies a 101-entry lookup when flag bit4 is set); `body[11..26]` = 16-byte chip ID; `body[27..29]` = reported RGB.
-- `0xE9/0xF9` status: `body[11..16]` = i16 gyro triplet; `body[17..20]` = u32 counter; `body[21..22]` = signed frequency-offset sample (NOT battery percent; native smooths 0.95/0.05); `body[23..24]` = tracker firmware version; `body[25..26]` = battery voltage sample? see audit table for exact tail bytes. Battery percentage is derived from the voltage sample in `0x09/0x19`, not from the signed sample.
+- `0xE9/0xF9` status: shares flags `body[7]`, tracker-side RSSI `body[8]`, battery voltage `body[9..10]`, RGB/hardware/register tail `body[27..31]`; plus `body[11..16]` i16 gyro triplet, `body[17..20]` u32 uptime (seconds, inferred), `body[21..22]` frequency-offset sample (signed **11-bit**, e.g. raw `0x07FC` -> -4; native EWMA 0.95/0.05), `body[23..24]` tracker firmware version, `body[25..26]` zero. Battery percentage is derived from the shared voltage sample in both status paths; the frequency-offset sample is NOT battery percent.
 
 ### Coordinate frames
 
@@ -111,7 +111,7 @@ Working frame (32-byte body, sent as `EA EA | body | AF AF`):
 | 16..29 | 0 |
 | 30..31 | CRC-16/CCITT-FALSE (poly 0x1021, init 0xFFFF) over bytes `[0, 2, 3, 4, 5, 10..29]`, little-endian |
 
-Tracker-side behaviour (fw v19): runtime config at `0x80640`, runtime ID at `0x80648`, persistent record at flash `0x8F000`, persistent ID at `0x8F008` (16-byte record, magic **`0x0EA3B8AC`**). New ID is clamped to ≤14, the 15-slot TDMA scheduling parameter is recalculated as `(newId + 1) % 15`, config dirty flag set and saved to flash (survives power cycling). Default/fallback ID sources: `0x8617C` and fallback 14. Dongle forwards tracker-targeted frames (`body[3] < 0xC8`) via its generic path; its own `0x23` handler is a local-only host-node command for `body[3]` in `0xC8..0xFE` that must not be used with `body[3]=0xC8` for remapping.
+Tracker-side behaviour (fw v19): runtime config at `0x80640`, runtime ID at `0x80648`, persistent record at flash `0x8F000`, persistent ID at `0x8F008` (16-byte record, magic **`0xEA3B80AC`**). New ID is clamped to ≤14, the 15-slot TDMA scheduling parameter is recalculated as `(newId + 1) % 15`, config dirty flag set and saved to flash (survives power cycling). Default/fallback ID sources: `0x8617C` and fallback 14. Dongle forwards tracker-targeted frames (`body[3] < 0xC8`) via its generic path; its own `0x23` handler is a local-only host-node command for `body[3]` in `0xC8..0xFE` that must not be used with `body[3]=0xC8` for remapping.
 
 Live verification (2026-12-25): node 7 → 8 and back 8 → 7 via the SlimeVR API and via `tools/nodeid_sweep_test.py --mode normal`; tracker appeared under the new ID immediately and kept it. Avoid assigning duplicate IDs (they share a TDMA slot).
 
@@ -149,6 +149,7 @@ decomp_orientation_reset.md 0x07/body[11]=0x24/0x25 orientation reset: firmware,
 decomp_activate_token.md     0x20 activate (22-byte credential handshake, cannot revive halted tracker) vs 0x27 dongle host-presence heartbeat
 decomp_gyro_calib_algo.md    app calibrate_gyro_async math: gyro_offset = swap_axis(p20-80 norm-trimmed mean), host acc scale; mag ellipsoid notes
 decomp_command_audit.md      full command/returned-data coverage audit + corrections/errata (battery/RSSI, ?D receiver info, types, docs)
+decomp_firmware_gap_review.md  firmware v19/v10 gap review: both RSSIs, health flags, uptime, 11-bit freq offset, 4A expiry, class-D validation
   hashes.txt                  firmware and image hashes
   HARDWARE_AND_FIRMWARE.md    MCU/IMU/magnetometer/radio hardware notes, FCC links, offsets and open hardware checklist
 firmware/
