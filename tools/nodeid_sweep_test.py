@@ -60,6 +60,12 @@ def tail_variant(chip: bytes, variant: str) -> bytes:
         words = struct.unpack("<4I", chip)
         consts = (0x3AE2C671, 0x3AE2CA59, 0x3AE2CE41, 0x3AE2D229)
         return struct.pack("<4I", *[(w + c) & 0xFFFFFFFF for w, c in zip(words, consts)])
+    if variant == "halfswap":
+        return b"".join(chip[i:i + 2][::-1] for i in range(0, 16, 2))
+    if variant == "halfrev":
+        return b"".join(reversed([chip[i:i + 2] for i in range(0, 16, 2)]))
+    if variant == "not":
+        return bytes((~b) & 0xFF for b in chip)
     if variant == "zeros":
         return bytes(16)
     if variant == "ones":
@@ -156,7 +162,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--old", type=int, required=True)
     ap.add_argument("--new", type=int, required=True)
-    ap.add_argument("--variant", choices=["chip", "rev", "wordswap", "wordrev", "addconst", "zeros", "ones"], default="chip")
+    ap.add_argument("--variant", choices=["chip", "rev", "wordswap", "wordrev", "addconst", "halfswap", "halfrev", "not", "zeros", "ones"], default="chip")
     ap.add_argument("--mode", choices=["ef", "ed"], default="ef")
     ap.add_argument("--body2", type=lambda s: int(s, 0), default=0xC8)
     ap.add_argument("--no-msg-highbit", action="store_true")
